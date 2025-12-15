@@ -1,0 +1,3708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Just One More Level🎮</title>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-borderless/borderless.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-hover: rgba(255, 255, 255, 0.25);
+            --gold: #f1c40f;
+            --locked: #95a5a6;
+            --level1: #3498db;
+            --level2: #e74c3c;
+            --level3: #9b59b6;
+            --level4: #2ecc71;
+            --level5: #f39c12;
+            --level6: #1abc9c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Changa', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+            position: relative;
+        }
+
+        /* خلفية متحركة - حواسيب تتساقط */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .falling-computer {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.3);
+            animation: fall linear infinite;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 15px;
+            animation: bounceInDown 1s;
+            background: rgba(255, 255, 255, 0.2);
+            margin-bottom: 15px;
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        h1 {
+            font-family: 'Lalezar', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+            margin: 0 0 10px 0;
+            background: linear-gradient(to right, var(--gold), #ff9f43);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .game-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 15px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .game-map {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 15px;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-map {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        .level-card {
+            background: linear-gradient(145deg, var(--glass), rgba(255,255,255,0.1));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--level1), var(--gold));
+            transition: height 0.3s;
+        }
+
+        .level-card:hover::before {
+            height: 8px;
+        }
+
+        .level-card:nth-child(2)::before { background: linear-gradient(90deg, var(--level2), var(--gold)); }
+        .level-card:nth-child(3)::before { background: linear-gradient(90deg, var(--level3), var(--gold)); }
+        .level-card:nth-child(4)::before { background: linear-gradient(90deg, var(--level4), var(--gold)); }
+        .level-card:nth-child(5)::before { background: linear-gradient(90deg, var(--level5), var(--gold)); }
+        .level-card:nth-child(6)::before { background: linear-gradient(90deg, var(--level6), var(--gold)); }
+
+        .level-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            background: linear-gradient(145deg, var(--glass-hover), rgba(255,255,255,0.2));
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: var(--gold);
+        }
+
+        .level-card.locked {
+            filter: grayscale(1);
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .level-card.locked:hover {
+            transform: none !important;
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .level-icon {
+            font-size: clamp(3rem, 8vw, 4rem);
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+            transition: all 0.3s;
+        }
+
+        .level-card:hover .level-icon {
+            animation: tada 1s;
+            transform: scale(1.2);
+        }
+
+        .level-title {
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .level-desc {
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            line-height: 1.5;
+        }
+
+        .level-questions {
+            display: inline-block;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+        }
+
+        .stars {
+            color: #bdc3c7;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+        .stars.active i { 
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--gold);
+        }
+
+        .progress-container {
+            position: fixed;
+            bottom: 20px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 15px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .progress-container {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 10px;
+                border-radius: 25px;
+                bottom: 10px;
+                width: 95%;
+            }
+            
+            .progress-container > span {
+                font-size: 0.9rem;
+            }
+        }
+        
+        .xp-bar {
+            flex: 1;
+            height: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 150px;
+        }
+        
+        @media (max-width: 480px) {
+            .xp-bar {
+                min-width: 120px;
+                height: 12px;
+            }
+        }
+        
+        .xp-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f1c40f, #e67e22);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+            border-radius: 10px;
+        }
+
+        @keyframes bounceInDown {
+            from { opacity: 0; transform: translate3d(0, -3000px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        
+        @keyframes tada {
+            0% { transform: scale3d(1, 1, 1); }
+            10%, 20% { transform: scale3d(0.9, 0.9, 0.9) rotate3d(0, 0, 1, -3deg); }
+            30%, 50%, 70%, 90% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg); }
+            40%, 60%, 80% { transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg); }
+            100% { transform: scale3d(1, 1, 1); }
+        }
+
+        /* تصميم نافذة الدرس المعدلة */
+        .lesson-container {
+            max-height: 85vh !important;
+            width: 95% !important;
+            max-width: 1200px !important;
+        }
+        
+        .lesson-content {
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: linear-gradient(145deg, #fff, #f9f9f9);
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+        }
+        
+        .lesson-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+            border-bottom: 3px solid var(--level1);
+            padding-bottom: 15px;
+        }
+        
+        .concept-visual {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .visual-image {
+            flex: 0 0 200px;
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .visual-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .visual-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .visual-text {
+            flex: 1;
+            padding-right: 15px;
+        }
+        
+        .visual-text h4 {
+            color: var(--level1);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .visual-text p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .concept-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--level1);
+            transition: transform 0.3s;
+        }
+        
+        .concept-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .concept-card h4 {
+            color: var(--level1);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .concept-card ul {
+            padding-right: 20px;
+            color: #555;
+        }
+        
+        .concept-card li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .fact-section {
+            background: linear-gradient(135deg, #ffd166, #ff9e6d);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #ff9f43;
+            box-shadow: 0 5px 15px rgba(255, 159, 67, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fact-section::before {
+            content: "💡";
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 4rem;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+        
+        .fact-title {
+            color: #d35400;
+            margin-top: 0;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .fact-title i {
+            color: #ff9f43;
+            font-size: 1.8rem;
+            animation: bounce 2s infinite;
+        }
+        
+        .fact-content {
+            color: #7d4c0c;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        
+        .start-test-btn {
+            background: linear-gradient(135deg, var(--level1), #2980b9);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            font-family: 'Changa', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .start-test-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .start-test-btn:active {
+            transform: translateY(0);
+        }
+        
+        .swal2-popup {
+            font-family: 'Changa', sans-serif !important;
+            border-radius: 20px !important;
+            background: linear-gradient(145deg, #fff, #f8f9fa) !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3) !important;
+            max-width: 95% !important;
+        }
+        
+        @media (max-width: 768px) {
+            .lesson-content {
+                max-height: 60vh;
+                padding: 15px;
+            }
+            
+            .lesson-title {
+                font-size: 1.8rem;
+            }
+            
+            .concept-visual {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .visual-image {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 250px;
+                margin: 0 auto;
+            }
+            
+            .visual-text {
+                padding-right: 0;
+                padding-top: 15px;
+            }
+            
+            .concept-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .start-test-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        .game-choice {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: right;
+            font-family: 'Changa', sans-serif;
+        }
+        
+        .game-choice:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateX(-5px) scale(1.02);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.2);
+        }
+
+        .question-counter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--level1);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            z-index: 1;
+        }
+
+        .instructions {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 90%;
+            border: 2px dashed rgba(255,255,255,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .instructions {
+                padding: 12px;
+                margin: 15px auto;
+            }
+            
+            .instructions p {
+                margin: 8px 0;
+                font-size: 0.9rem;
+            }
+        }
+
+        .difficulty-indicator {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .easy { background: #2ecc71; color: white; }
+        .medium { background: #f39c12; color: white; }
+        .hard { background: #e74c3c; color: white; }
+        
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .sound-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .sound-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                top: 10px;
+                left: 10px;
+            }
+        }
+        
+        .volume-control {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 25px;
+            z-index: 1000;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .volume-control {
+                top: 60px;
+                left: 10px;
+                padding: 8px;
+            }
+        }
+        
+        .volume-slider {
+            width: 100px;
+        }
+        
+        @media (max-width: 768px) {
+            .volume-slider {
+                width: 80px;
+            }
+        }
+        
+        .question-progress {
+            height: 5px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .question-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--level1), var(--gold));
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+        
+        /* تصميم الجداول داخل الملخص */
+        .concept-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        @media (max-width: 768px) {
+            .concept-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        .concept-table th {
+            background: var(--level1);
+            color: white;
+            padding: 12px;
+            text-align: right;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+        
+        .concept-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+        }
+        
+        .concept-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .concept-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-right: 4px solid var(--level1);
+        }
+        
+        .concept-box h4 {
+            color: var(--level1);
+            margin-top: 0;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+        }
+        
+        .sub-concept {
+            background: #e8f4fc;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+            border-right: 3px solid #3498db;
+        }
+        
+        .concept-icon {
+            color: var(--level1);
+            margin-left: 8px;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .level-card {
+                padding: 15px;
+                min-height: 220px;
+            }
+            
+            .level-title {
+                font-size: 1.2rem;
+            }
+            
+            .level-desc {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (min-width: 1600px) {
+            .game-map {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1500px;
+            }
+        }
+        
+        .lesson-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .lesson-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .lesson-content::-webkit-scrollbar-thumb {
+            background: var(--level1);
+            border-radius: 10px;
+        }
+        
+        .lesson-content::-webkit-scrollbar-thumb:hover {
+            background: #2980b9;
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation" id="bgAnimation"></div>
+    
+    <!-- زر التحكم بالصوت -->
+    <button class="sound-toggle" id="soundToggle">
+        <i class="fas fa-volume-up"></i>
+    </button>
+    
+    <div class="volume-control" id="volumeControl">
+        <input type="range" min="0" max="1" step="0.1" value="0.5" class="volume-slider" id="volumeSlider">
+    </div>
+
+    <header>
+        <h1>🎮Just One More Level🎮</h1>
+        <p style="font-size: clamp(0.9rem, 2.5vw, 1.1rem); margin: 0;">اختبارات تفاعلية لطلبة ماجستير الحقوق (إداري وقانوني) - 15 سؤال لكل مستوى</p>
+    </header>
+
+    <div class="instructions">
+        <h3><i class="fas fa-info-circle"></i> كيفية اللعب</h3>
+        <p>1. ابدأ بالمستوى الأول ثم انتقل للمستويات التالية بعد فتحها</p>
+        <p>2. في كل مستوى ستجد شرحًا مفصلًا ثم 15 سؤالًا متدرج الصعوبة</p>
+        <p>3. كل سؤال صحيح يعطيك نقاطًا حسب صعوبته (سهل: 10، متوسط: 20)</p>
+        <p>4. احصل على 10/15 على الأقل لفتح المستوى التالي</p>
+    </div>
+
+    <div class="game-map">
+        <div class="level-card" onclick="playLevel(1)">
+            <div class="level-icon">🖥️</div>
+            <div class="level-title">1. بوابة المعلوماتية</div>
+            <div class="level-desc">العتاد، البرمجيات، وقواعد البيانات</div>
+            <div class="level-questions"><i class="fas fa-question-circle"></i> 15 سؤال متدرج</div>
+            <div class="stars" id="star1">
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+            </div>
+        </div>
+
+        <div class="level-card locked" id="lvl2" onclick="playLevel(2)">
+            <div class="level-icon">🧩</div>
+            <div class="level-title">2. أرض الخوارزميات</div>
+            <div class="level-desc">فك شفرة المنطق البرمجي</div>
+            <div class="level-questions"><i class="fas fa-question-circle"></i> 15 سؤال متدرج</div>
+            <div class="stars" id="star2"><i class="fa-solid fa-lock"></i> مغلق</div>
+        </div>
+
+        <div class="level-card locked" id="lvl3" onclick="playLevel(3)">
+            <div class="level-icon">📊</div>
+            <div class="level-title">3. برج الإحصاء</div>
+            <div class="level-desc">المتغيرات، المتوسط، واختبار كاي</div>
+            <div class="level-questions"><i class="fas fa-question-circle"></i> 15 سؤال متدرج</div>
+            <div class="stars" id="star3"><i class="fa-solid fa-lock"></i> مغلق</div>
+        </div>
+
+        <div class="level-card locked" id="lvl4" onclick="playLevel(4)">
+            <div class="level-icon">📈</div>
+            <div class="level-title">4. منجم Excel</div>
+            <div class="level-desc">الدوال، Pivot Tables، والمخططات</div>
+            <div class="level-questions"><i class="fas fa-question-circle"></i> 15 سؤال متدرج</div>
+            <div class="stars" id="star4"><i class="fa-solid fa-lock"></i> مغلق</div>
+        </div>
+
+        <div class="level-card locked" id="lvl5" onclick="playLevel(5)">
+            <div class="level-icon">📑</div>
+            <div class="level-title">5. مختبر SPSS</div>
+            <div class="level-desc">تحليل الاستبيانات والبيانات</div>
+            <div class="level-questions"><i class="fas fa-question-circle"></i> 15 سؤال متدرج</div>
+            <div class="stars" id="star5"><i class="fa-solid fa-lock"></i> مغلق</div>
+        </div>
+
+        <div class="level-card locked" id="lvl6" onclick="playLevel(6)">
+            <div class="level-icon">🐍</div>
+            <div class="level-title">6. كهف Python & R</div>
+            <div class="level-desc">التحليل المتقدم للبيانات الضخمة</div>
+            <div class="level-questions"><i class="fas fa-question-circle"></i> 15 سؤال متدرج</div>
+            <div class="stars" id="star6"><i class="fa-solid fa-lock"></i> مغلق</div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <span style="font-weight: bold;">نقاط الخبرة:</span>
+        <div class="xp-bar"><div class="xp-fill" id="xpBar"></div></div>
+        <span id="xpText" style="min-width: 70px;">0/3000</span>
+        <span id="badges"><i class="fas fa-trophy" style="color:var(--gold);"></i> 0 شارات</span>
+    </div>
+
+    <footer>
+        <p>© جميع الحقوق محفوظة - أستاذة خيال منة الله</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // إنشاء خلفية متحركة - حواسيب تتساقط
+        function createFallingComputers() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const computerEmojis = ['💻', '🖥️', '💾', '🖨️', '⌨️', '🖱️', '💿'];
+            
+            for (let i = 0; i < 15; i++) {
+                const computer = document.createElement('div');
+                computer.className = 'falling-computer';
+                computer.textContent = computerEmojis[Math.floor(Math.random() * computerEmojis.length)];
+                computer.style.left = Math.random() * 100 + '%';
+                computer.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                computer.style.animationDelay = Math.random() * 5 + 's';
+                computer.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                bgAnimation.appendChild(computer);
+            }
+        }
+
+        // Game State
+        let gameState = {
+            unlocked: 1,
+            xp: 0,
+            currentLevel: 1,
+            currentQuestion: 0,
+            levelScore: 0,
+            badges: 0,
+            levelStars: [0, 0, 0, 0, 0, 0],
+            soundEnabled: true,
+            volume: 0.5,
+            audioContext: null
+        };
+
+        // عناصر الصوت
+        let correctSound, wrongSound, unlockSound;
+        
+        // إنشاء سياق صوتي
+        function initAudioContext() {
+            try {
+                if (window.AudioContext || window.webkitAudioContext) {
+                    gameState.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            } catch (e) {
+                console.log("AudioContext غير مدعوم:", e);
+            }
+        }
+        
+        // تهيئة الأصوات
+        function initSounds() {
+            try {
+                correctSound = new Audio();
+                wrongSound = new Audio();
+                unlockSound = new Audio();
+                
+                // أصوات بديلة باستخدام Web Audio API
+                correctSound = createBeepSound(800, 0.3);
+                wrongSound = createBeepSound(300, 0.3);
+                unlockSound = createBeepSound(1200, 0.4);
+                
+            } catch (e) {
+                console.log("خطأ في تهيئة الأصوات:", e);
+                createFallbackSound('all');
+            }
+        }
+        
+        // إنشاء صوت بديل
+        function createBeepSound(frequency, duration) {
+            if (!gameState.audioContext) return { play: () => {} };
+            
+            return {
+                play: function() {
+                    const oscillator = gameState.audioContext.createOscillator();
+                    const gainNode = gameState.audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(gameState.audioContext.destination);
+                    
+                    oscillator.frequency.value = frequency;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0, gameState.audioContext.currentTime);
+                    gainNode.gain.linearRampToValueAtTime(gameState.volume, gameState.audioContext.currentTime + 0.01);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, gameState.audioContext.currentTime + duration);
+                    
+                    oscillator.start(gameState.audioContext.currentTime);
+                    oscillator.stop(gameState.audioContext.currentTime + duration);
+                }
+            };
+        }
+        
+        // تشغيل الصوت
+        function playSound(soundType) {
+            if (!gameState.soundEnabled) return;
+            
+            try {
+                let soundToPlay;
+                switch(soundType) {
+                    case 'correct':
+                        soundToPlay = correctSound;
+                        break;
+                    case 'wrong':
+                        soundToPlay = wrongSound;
+                        break;
+                    case 'unlock':
+                        soundToPlay = unlockSound;
+                        break;
+                    default:
+                        return;
+                }
+                
+                if (soundToPlay.play) {
+                    soundToPlay.play();
+                }
+            } catch (e) {
+                console.log("خطأ في تشغيل الصوت:", e);
+            }
+        }
+
+        // Main Game Logic
+        function playLevel(levelNum) {
+            if (levelNum > gameState.unlocked) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'مغلق! 🔒',
+                    text: 'يجب عليك إنهاء المراحل السابقة أولاً!',
+                    confirmButtonText: 'حسناً',
+                    confirmButtonColor: '#333',
+                    background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                    iconColor: '#e74c3c'
+                });
+                return;
+            }
+
+            const lvl = levels[levelNum];
+            gameState.currentLevel = levelNum;
+            gameState.currentQuestion = 0;
+            gameState.levelScore = 0;
+
+            // إنشاء زر البدء
+            const startButton = document.createElement('button');
+            startButton.className = 'start-test-btn';
+            startButton.innerHTML = '🚀 بدء الاختبار (15 سؤال)';
+            startButton.onclick = () => {
+                Swal.close();
+                setTimeout(() => askQuestion(), 500);
+            };
+
+            // عرض الدرس الكامل في نافذة كبيرة
+            Swal.fire({
+                title: `<span style="color:${lvl.color}">${lvl.title}</span>`,
+                html: lvl.summary,
+                showConfirmButton: false,
+                showCloseButton: true,
+                width: '95%',
+                heightAuto: true,
+                background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                backdrop: `rgba(0,0,0,0.7)`,
+                customClass: {
+                    container: 'lesson-container',
+                    popup: 'lesson-popup'
+                },
+                didOpen: (popup) => {
+                    // إضافة زر البدء في نهاية المحتوى
+                    popup.querySelector('.swal2-html-container').appendChild(startButton);
+                    
+                    // تفعيل الصوت عند التفاعل
+                    if (gameState.audioContext && gameState.audioContext.state === 'suspended') {
+                        gameState.audioContext.resume();
+                    }
+                }
+            });
+        }
+
+        function askQuestion() {
+            const lvl = levels[gameState.currentLevel];
+            const question = lvl.questions[gameState.currentQuestion];
+            const questionNum = gameState.currentQuestion + 1;
+            const totalQuestions = lvl.questions.length;
+            
+            // حساب نسبة التقدم
+            const progressPercent = ((questionNum - 1) / totalQuestions) * 100;
+
+            Swal.fire({
+                title: `<span style="color:${lvl.color}">${lvl.title}</span>`,
+                html: `
+                    <div class="question-counter">
+                        <span class="difficulty-indicator ${question.difficulty}">${question.difficulty === 'easy' ? 'سهل' : 'متوسط'}</span>
+                        سؤال ${questionNum}/${totalQuestions}
+                    </div>
+                    
+                    <div class="question-progress">
+                        <div class="question-progress-fill" style="width: ${progressPercent}%"></div>
+                    </div>
+                    
+                    <h3 style="color:#444; text-align:right; margin-top:20px; font-size:1.4rem;">${question.question}</h3>
+                    
+                    <button class="game-choice" onclick="checkAnswer('a')">أ) ${question.options.a}</button>
+                    <button class="game-choice" onclick="checkAnswer('b')">ب) ${question.options.b}</button>
+                    <button class="game-choice" onclick="checkAnswer('c')">ج) ${question.options.c}</button>
+                    ${question.options.d ? `<button class="game-choice" onclick="checkAnswer('d')">د) ${question.options.d}</button>` : ''}
+                    
+                    <div style="text-align:left; margin-top:15px; color:#666; font-size:0.9rem;">
+                        <i class="fas fa-star" style="color:${question.difficulty === 'easy' ? '#2ecc71' : '#f39c12'}"></i>
+                        ${question.points} نقطة
+                    </div>
+                `,
+                showConfirmButton: false,
+                showCloseButton: true,
+                width: window.innerWidth < 768 ? '95%' : 750,
+                background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                customClass: {
+                    closeButton: 'swal2-close'
+                }
+            });
+        }
+
+        function checkAnswer(choice) {
+            const lvl = levels[gameState.currentLevel];
+            const question = lvl.questions[gameState.currentQuestion];
+            const correct = question.answer;
+            
+            if (choice === correct) {
+                // الإجابة الصحيحة
+                gameState.levelScore += question.points;
+                
+                // تشغيل صوت النجاح
+                playSound('correct');
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'إجابة صحيحة! 🎉',
+                    html: `
+                        <div style="text-align:right;">
+                            <p>${question.explanation}</p>
+                            <p><strong>+${question.points} نقطة خبرة</strong></p>
+                            <div class="difficulty-indicator ${question.difficulty}" style="margin-top:10px;">
+                                ${question.difficulty === 'easy' ? 'سؤال سهل' : 'سؤال متوسط'}
+                            </div>
+                        </div>
+                    `,
+                    confirmButtonText: 'التالي',
+                    confirmButtonColor: lvl.color,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    showClass: { popup: 'animate__animated animate__tada' }
+                });
+                
+                // Effects
+                confetti({
+                    particleCount: Math.min(question.points, 100),
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+
+                addXP(question.points);
+
+            } else {
+                // الإجابة الخاطئة
+                // تشغيل صوت الخطأ
+                playSound('wrong');
+                
+                Swal.fire({
+                    icon: 'error',
+                    title: 'إجابة خاطئة 😔',
+                    html: `
+                        <div style="text-align:right;">
+                            <p>${question.explanation}</p>
+                            <p><strong>الإجابة الصحيحة هي: ${question.options[correct]}</strong></p>
+                        </div>
+                    `,
+                    confirmButtonText: 'التالي',
+                    confirmButtonColor: '#e74c3c',
+                    timer: 4000,
+                    timerProgressBar: true
+                });
+            }
+            
+            // الانتقال للسؤال التالي بعد تأخير
+            setTimeout(() => {
+                gameState.currentQuestion++;
+                
+                if (gameState.currentQuestion < lvl.questions.length) {
+                    askQuestion();
+                } else {
+                    finishLevel();
+                }
+            }, 1000);
+        }
+
+        function finishLevel() {
+            const lvl = levels[gameState.currentLevel];
+            const maxPossibleScore = lvl.questions.reduce((sum, q) => sum + q.points, 0);
+            const score = gameState.levelScore;
+            const percentage = (score / maxPossibleScore) * 100;
+
+            let stars = 0;
+
+            // ⭐⭐⭐ منطق النجوم الصحيح
+            if (score === maxPossibleScore) {
+                stars = 3;
+            } else if (score >= maxPossibleScore * 0.66) {
+                stars = 2;
+            } else if (score >= maxPossibleScore * 0.33) {
+                stars = 1;
+            } else {
+                stars = 0;
+            }
+
+            // حفظ أفضل نتيجة
+            gameState.levelStars[gameState.currentLevel - 1] = Math.max(
+                gameState.levelStars[gameState.currentLevel - 1],
+                stars
+            );
+
+            // HTML النجوم
+            let starHTML = '';
+            for (let i = 0; i < 3; i++) {
+                starHTML += i < stars
+                    ? '<i class="fas fa-star" style="color:gold; margin:0 5px; font-size:2rem;"></i>'
+                    : '<i class="far fa-star" style="color:#ccc; margin:0 5px; font-size:2rem;"></i>';
+            }
+
+            Swal.fire({
+                title: 'تهانينا! 🏆',
+                html: `
+                    <h3 style="color:${lvl.color}">${lvl.title}</h3>
+                    <p>لقد حصلت على <strong>${score} من ${maxPossibleScore}</strong> نقطة</p>
+                    <p>نسبة النجاح: <strong>${percentage.toFixed(1)}%</strong></p>
+                    <div style="margin:20px 0;">${starHTML}</div>
+                    <p>${stars >= 2 ? 'ممتاز! فتحت المستوى التالي' : 'جيد، حاول تحسين درجتك'}</p>
+                `,
+                confirmButtonText: 'متابعة',
+                confirmButtonColor: lvl.color
+            }).then(() => {
+                updateStars(gameState.currentLevel, stars);
+
+                if (stars >= 2 && gameState.currentLevel === gameState.unlocked) {
+                    gameState.unlocked++;
+                    unlockNextLevel(gameState.currentLevel);
+                }
+            });
+        }
+
+        function updateStars(levelNum, stars) {
+            const starsElement = document.getElementById(`star${levelNum}`);
+            starsElement.innerHTML = '';
+
+            for (let i = 0; i < 3; i++) {
+                const star = document.createElement('i');
+                star.className = i < stars ? 'fas fa-star' : 'far fa-star';
+                star.style.color = i < stars ? 'gold' : '#bdc3c7';
+                star.style.margin = '0 3px';
+                star.style.textShadow = i < stars ? '0 0 10px gold' : 'none';
+                starsElement.appendChild(star);
+            }
+
+            starsElement.classList.add('active');
+        }
+
+        function unlockNextLevel(completedLevel) {
+            const nextLvl = document.getElementById(`lvl${completedLevel + 1}`);
+            if (nextLvl) {
+                nextLvl.classList.remove('locked');
+                nextLvl.querySelector('.stars').innerHTML = '<i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>';
+                
+                // تشغيل صوت الفتح
+                playSound('unlock');
+                
+                // Sound effect for unlocking (visual feedback)
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: `تم فتح المستوى ${completedLevel + 1}!`,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    background: 'linear-gradient(145deg, #fff, #f8f9fa)'
+                });
+                
+                // تأثيرات بصري
+                confetti({
+                    particleCount: 100,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            } else {
+                // Finished All Levels
+                setTimeout(() => {
+                    Swal.fire({
+                        title: '🏆 إنجاز رائع يا بطل القانون الرقمي!',
+                        html: `
+                            <p>لقد أتممت جميع المستويات بنجاح!</p>
+                            <p>إجمالي نقاطك: <strong>${gameState.xp}</strong> نقطة</p>
+                            <p>شاراتك: <strong>${gameState.badges}</strong> شارة</p>
+                        `,
+                        confirmButtonText: 'إعادة اللعب',
+                        confirmButtonColor: '#2ecc71',
+                        background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                        backdrop: `rgba(0,0,0,0.7) url("https://media.giphy.com/media/26tknCqiJrBQG6DrC/giphy.gif") center center no-repeat`
+                    }).then(() => {
+                        // إعادة تشغيل اللعبة
+                        resetGame();
+                    });
+                }, 2000);
+            }
+        }
+
+        function addXP(amount) {
+            gameState.xp += amount;
+            const pct = Math.min((gameState.xp / 3000) * 100, 100);
+            document.querySelector('.xp-fill').style.width = `${pct}%`;
+            document.getElementById('xpText').innerText = `${gameState.xp}/3000`;
+            
+            // منح شارات عند وصول نقاط معينة
+            if (gameState.xp >= 500 && gameState.badges < 1) {
+                gameState.badges = 1;
+                document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:gold;"></i> 1 شارة';
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: 'مبروك! فزت بشارة "المبتدئ المتميز"',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            }
+            if (gameState.xp >= 1200 && gameState.badges < 2) {
+                gameState.badges = 2;
+                document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:gold;"></i> 2 شارات';
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: 'مبروك! فزت بشارة "المحلل المتقدم"',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            }
+            if (gameState.xp >= 2000 && gameState.badges < 3) {
+                gameState.badges = 3;
+                document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:gold;"></i> 3 شارات';
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: 'مبروك! فزت بشارة "الخبير الرقمي"',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            }
+        }
+
+        function resetGame() {
+            gameState = {
+                unlocked: 1,
+                xp: 0,
+                currentLevel: 1,
+                currentQuestion: 0,
+                levelScore: 0,
+                badges: 0,
+                levelStars: [0, 0, 0, 0, 0, 0],
+                soundEnabled: true,
+                volume: 0.5,
+                audioContext: gameState.audioContext // الحفاظ على السياق الصوتي
+            };
+            
+            // إعادة تعيين الواجهة
+            document.querySelectorAll('.level-card').forEach((card, index) => {
+                if (index > 0) {
+                    card.classList.add('locked');
+                    card.querySelector('.stars').innerHTML = '<i class="fa-solid fa-lock"></i> مغلق';
+                }
+            });
+            
+            document.getElementById('star1').innerHTML = '<i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>';
+            document.querySelector('.xp-fill').style.width = '0%';
+            document.getElementById('xpText').innerText = '0/3000';
+            document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:var(--gold);"></i> 0 شارات';
+            
+            // إعادة تعيين الصوت
+            document.getElementById('soundToggle').innerHTML = '<i class="fas fa-volume-up"></i>';
+            document.getElementById('volumeSlider').value = 0.5;
+            
+            Swal.fire({
+                title: 'إعادة التشغيل!',
+                text: 'تم إعادة تعيين اللعبة، ابدأ رحلتك من جديد!',
+                icon: 'info',
+                confirmButtonText: 'حسناً'
+            });
+        }
+
+        // المحتوى المعدل للمستويات (بدون أسئلة صعبة)
+        const levels = {
+            1: {
+                title: "بوابة المعلوماتية 🖥️",
+                color: "#3498db",
+                summary: `
+                    <div class="lesson-content">
+                        <h2 class="lesson-title">لماذا ندرس المعلوماتية في الحقوق؟</h2>
+                        
+                        <div class="concept-visual">
+                            <div class="visual-image">
+                                <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=60" alt="مكتب رقمي">
+                            </div>
+                            <div class="visual-text">
+                                <h4>🧠 لماذا ندرس المعلوماتية في الحقوق؟</h4>
+                                <p>أصبح القانون جزءاً من منظومة معرفية رقمية؛ حجم النصوص القانونية ضخم ويتزايد يومياً، والحاسوب أداة لا غنى عنها لتنظيم وتحليل هذه النصوص واستخراج القرارات منها بسرعة ودقة.</p>
+                            </div>
+                        </div>
+
+                        <div class="concept-grid">
+                            <div class="concept-card">
+                                <h4><i class="fas fa-desktop"></i> الأجهزة (Hardware)</h4>
+                                <ul>
+                                    <li>أجهزة الإدخال: لوحة مفاتيح، فأرة، ماسح ضوئي</li>
+                                    <li>وحدة المعالجة المركزية (CPU): العقل المدبر</li>
+                                    <li>أجهزة الإخراج: شاشة، طابعة، جهاز عرض</li>
+                                    <li>أجهزة التخزين: قرص صلب HDD/SSD، USB</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="concept-card">
+                                <h4><i class="fas fa-code"></i> البرمجيات (Software)</h4>
+                                <ul>
+                                    <li>نظام التشغيل: يدير الموارد (Windows، Linux)</li>
+                                    <li>التطبيقات: المتصفحات، معالجات النصوص</li>
+                                    <li>برمجيات الشبكات: بروتوكولات TCP/IP، VPN</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="concept-card">
+                                <h4><i class="fas fa-database"></i> قواعد البيانات</h4>
+                                <ul>
+                                    <li>مستودع رقمي منظم للمعلومات</li>
+                                    <li>الجداول: تجميع لنوع واحد من البيانات</li>
+                                    <li>السجلات: كل سجل يمثل عنصراً واحداً</li>
+                                    <li>المفتاح الأساسي: قيمة فريدة تميز السجل</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="concept-card">
+                                <h4><i class="fas fa-globe"></i> الإنترنت</h4>
+                                <ul>
+                                    <li>شبكة عالمية مترابطة من الحواسيب</li>
+                                    <li>أدوات البحث الفعّال في القوانين</li>
+                                    <li>التحقق من مصادر المعلومات القانونية</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="fact-section">
+                            <h3 class="fact-title"><i class="fas fa-lightbulb"></i> معلومة شيقة</h3>
+                            <p class="fact-content">هل تعلم أن أول حاسوب إلكتروني ENIAC (1946) وزنه 27 طنًا وكان يستهلك طاقة تكفي لإضاءة حيّ كامل! مهمته الأولى: حساب مسارات المقذوفات العسكرية.</p>
+                        </div>
+                    </div>
+                `,
+
+                questions: [
+                    // 8 أسئلة سهلة
+                    {
+                        question: "ما المقصود بالأجهزة (Hardware) في النظام المعلوماتي؟",
+                        options: {
+                            a: "البرامج التي تعمل على الحاسوب",
+                            b: "المكوّنات المادية التي يمكن رؤيتها ولمسها",
+                            c: "البيانات المخزنة في الحاسوب",
+                            d: "شبكة الإنترنت العالمية"
+                        },
+                        answer: "b",
+                        explanation: "الأجهزة هي الجزء المادي من الحاسوب: شاشة، لوحة مفاتيح، فأرة، ... إلخ.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "أي من الآتي يُعتبر جهاز إدخال؟",
+                        options: {
+                            a: "الشاشة",
+                            b: "الطابعة",
+                            c: "الماسح الضوئي (Scanner)",
+                            d: "السماعات"
+                        },
+                        answer: "c",
+                        explanation: "الماسح الضوئي يستخدم لإدخال صور ومستندات إلى الحاسوب.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما وظيفة وحدة المعالجة المركزية (CPU)؟",
+                        options: {
+                            a: "تخزين البيانات فقط",
+                            b: "إظهار النتائج للمستخدم",
+                            c: "إجراء العمليات الحسابية والمنطقية والتحكم في تدفّق البيانات",
+                            d: "ربط الحاسوب بالشبكة"
+                        },
+                        answer: "c",
+                        explanation: "CPU هي \"العقل المدبّر\" الذي ينفذ التعليمات ويتحكم في باقي المكوّنات.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "أي من الأجهزة التالية يُستعمل لتخزين البيانات بشكل دائم أو مؤقت؟",
+                        options: {
+                            a: "الشاشة",
+                            b: "القرص الصلب أو مفتاح USB",
+                            c: "الطابعة",
+                            d: "الفأرة"
+                        },
+                        answer: "b",
+                        explanation: "القرص الصلب وUSB من أشهر وسائط التخزين.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما هي البرمجيات (Software)؟",
+                        options: {
+                            a: "الأجزاء المعدنية من الحاسوب",
+                            b: "الكابلات والأزرار",
+                            c: "مجموعة تعليمات منطقية تسمح للحاسوب بتنفيذ مهام",
+                            d: "شبكة من الحواسيب"
+                        },
+                        answer: "c",
+                        explanation: "البرمجيات هي أوامر وتعليمات غير مادية تشغّل الأجهزة.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "أي مما يلي مثال على برمجية تطبيقية في المجال القانوني؟",
+                        options: {
+                            a: "نظام التشغيل",
+                            b: "برنامج إدارة قضايا ومحاضر",
+                            c: "المعالج (CPU)",
+                            d: "الطابعة"
+                        },
+                        answer: "b",
+                        explanation: "برامج إدارة القضايا من البرمجيات التطبيقية الموجهة لعمل المحامين والإداريين.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما المقصود بالبيانات (Données)؟",
+                        options: {
+                            a: "حقائق خام وأرقام وكلمات غير منظّمة",
+                            b: "نصوص قانونية مفهومة",
+                            c: "معرفة جاهزة لاتخاذ القرار",
+                            d: "صور فقط"
+                        },
+                        answer: "a",
+                        explanation: "البيانات هي مادة خام تحتاج إلى تنظيم حتى تصبح معلومات ذات معنى.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما الفرق بين المعلومة والمعرفة في المسار المعلوماتي؟",
+                        options: {
+                            a: "لا فرق بينهما",
+                            b: "المعلومة بيانات منظّمة، والمعرفة فهم وتحليل لتلك المعلومات",
+                            c: "المعلومة للأجهزة والمعرفة للبرمجيات",
+                            d: "المعلومة نصوص والمعرفة صور"
+                        },
+                        answer: "b",
+                        explanation: "المعرفة مستوى أعلى؛ فهي استعمال للمعلومات لاتخاذ قرار أو استنتاج.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+
+                    // 7 أسئلة متوسطة
+                    {
+                        question: "أي من المبادئ التالية يعبّر عن \"عدم التكرار\" في البرمجة؟",
+                        options: {
+                            a: "كتابة نفس التعليمات مرات عديدة في أماكن مختلفة",
+                            b: "إنشاء خطوة واحدة يمكن استدعاؤها كلما احتجنا لنفس العمل",
+                            c: "إضافة أوامر كثيرة بدون فائدة",
+                            d: "استعمال أسماء غامضة في الكود"
+                        },
+                        answer: "b",
+                        explanation: "مبدأ عدم التكرار يعني تجنب تكرار نفس الكود واستبداله بوحدة يعاد استخدامها.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "الإنترنت هو:",
+                        options: {
+                            a: "برنامج لتعديل النصوص",
+                            b: "حاسوب كبير واحد",
+                            c: "شبكة عالمية مترابطة من الحواسيب لتبادل المعلومات",
+                            d: "قاعدة بيانات قانونية فقط"
+                        },
+                        answer: "c",
+                        explanation: "الإنترنت يربط ملايين الحواسيب حول العالم ويسمح بتبادل المعلومات.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "ما الخطوة الأولى قبل البحث في الويب عن موضوع قانوني؟",
+                        options: {
+                            a: "فتح أول موقع عشوائي",
+                            b: "تحديد الفكرة أو السؤال بصيغة واضحة ومحددة",
+                            c: "تحميل أكبر عدد من الملفات",
+                            d: "الاعتماد على مواقع التواصل الاجتماعي فقط"
+                        },
+                        answer: "b",
+                        explanation: "تحديد الفكرة بدقة يساعد على اختيار كلمات مفتاحية صحيحة والحصول على نتائج قريبة من الهدف.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "لماذا يجب التحقق من مصدر المعلومة القانونية في الإنترنت؟",
+                        options: {
+                            a: "لأن جميع المواقع خاطئة",
+                            b: "لأن المعلومة لا تتغير أبداً",
+                            c: "لأن بعض المواقع غير موثوقة وقد تنشر معلومات غير دقيقة",
+                            d: "لأن الإنترنت مجاني"
+                        },
+                        answer: "c",
+                        explanation: "المصادر الرسمية والأكاديمية أكثر مصداقية من المنتديات والمواقع العشوائية.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "ما هي قاعدة البيانات؟",
+                        options: {
+                            a: "مجموعة ملفات ورقية في خزانة",
+                            b: "مجموعة منظّمة من المعلومات المترابطة مخزّنة بطريقة تسمح بالوصول السريع إليها",
+                            c: "برنامج لكتابة النصوص فقط",
+                            d: "حاسوب محمول"
+                        },
+                        answer: "b",
+                        explanation: "قواعد البيانات تنظّم المعطيات وتربطها بعلاقات منطقية لتسهيل البحث والإدارة.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "في جدول \"القرارات القضائية\"، ماذا يمثّل كل سجل (Enregistrement)؟",
+                        options: {
+                            a: "كل خاصية من خصائص القرار",
+                            b: "كل قرار كامل على سطر واحد",
+                            c: "اسم الجدول فقط",
+                            d: "رابط بين جدولين"
+                        },
+                        answer: "b",
+                        explanation: "السجل يمثل حالة واحدة: قرار واحد، موظف واحد، عقد واحد، ...",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "ما وظيفة المفتاح الأساسي (Clé primaire) في جدول قاعدة بيانات؟",
+                        options: {
+                            a: "زخرفة الجدول",
+                            b: "حذف السجلات",
+                            c: "تمييز كل سجل عن غيره برقم أو قيمة فريدة",
+                            d: "ترجمة النصوص"
+                        },
+                        answer: "c",
+                        explanation: "بدون مفتاح أساسي يصعب منع التكرار أو الوصول الدقيق إلى سجل معين.",
+                        difficulty: "medium",
+                        points: 20
+                    }
+                ],
+                fact: "هل تعلم أن أول حاسوب إلكتروني كان يسمى ENIAC (1946) وكان يزن 27 طنًا ويستهلك طاقة تكفي لإضاءة منزل كامل! وكانت مهمته الأولى حساب مسارات المقذوفات للجيش الأمريكي!"
+            },
+            
+            2: {
+                title: "أرض الخوارزميات 🧩",
+                color: "#e74c3c",
+                summary: `
+                    <div class="lesson-content">
+                        <h2 class="lesson-title">الخوارزميات والبرمجة للتحليل القانوني</h2>
+                        
+                        <div class="concept-visual">
+                            <div class="visual-image">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w-800&q=80" alt="كود برمجي">
+                            </div>
+                            <div class="visual-text">
+                                <h4>🧠 لماذا يحتاج المحامي للبرمجة؟</h4>
+                                <p>الخوارزميات تساعد في تحليل كميات كبيرة من البيانات القانونية، اكتشاف الأنماط في الأحكام القضائية، وأتمتة المهام المتكررة في البحث القانوني.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="concept-grid">
+                            <div class="concept-card">
+                                <h4><i class="fas fa-cube"></i> المتغيرات والبيانات</h4>
+                                <ul>
+                                    <li>المتغيرات النصية: تخزن الأسماء والعناوين</li>
+                                    <li>المتغيرات العددية: تخزن الأعمار والمبالغ</li>
+                                    <li>المتغيرات المنطقية: إدانة/براءة</li>
+                                    <li>المتغيرات المصفوفية: قوائم المتهمين</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="concept-card">
+                                <h4><i class="fas fa-question-circle"></i> هياكل التحكم</h4>
+                                <ul>
+                                    <li>العبارات الشرطية (IF/ELSE)</li>
+                                    <li>الحلقات (FOR/WHILE) للمعالجة المتكررة</li>
+                                    <li>اتخاذ القرارات بناءً على الشروط</li>
+                                    <li>مثال: إذا (الأدلة كافية) ← إدانة</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="concept-card">
+                                <h4><i class="fas fa-sitemap"></i> الخوارزميات</h4>
+                                <ul>
+                                    <li>خطوات منظمة لحل مشكلة قانونية</li>
+                                    <li>خصائص الخوارزمية الجيدة</li>
+                                    <li>مثال: خوارزمية تحديد العقوبة</li>
+                                    <li>تطبيقات في تصنيف القضايا</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="concept-card">
+                                <h4><i class="fas fa-cogs"></i> الدوال والإجراءات</h4>
+                                <ul>
+                                    <li>إعادة استخدام الكود</li>
+                                    <li>تنظيم البرنامج في وحدات</li>
+                                    <li>مثال: دالة حساب التعويض</li>
+                                    <li>دوال البحث في السوابق القضائية</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="concept-visual">
+                            <div class="visual-text">
+                                <h4>⚖️ تطبيقات عملية في المحاكم</h4>
+                                <p>يمكن استخدام الخوارزميات لتحليل السوابق القضائية وتوقع نتائج القضايا بناءً على معطيات مماثلة. كما يمكنها المساعدة في اكتشاف التناقضات في الشهادات وتحليل أنماط الجريمة.</p>
+                            </div>
+                            <div class="visual-image">
+                                <img src="https://images.unsplash.com/photo-1589391886085-8b6b0ac72a1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="محكمة حديثة">
+                            </div>
+                        </div>
+                        
+                        <div class="fact-section">
+                            <h3 class="fact-title"><i class="fas fa-lightbulb"></i> معلومة شيقة</h3>
+                            <p class="fact-content">هل تعلم أن أول خوارزمية في التاريخ كتبتها العالمة العربية فاطمة الفهري في القرن التاسع الميلادي لحساب المواريث وفق الشريعة الإسلامية؟ وهذا يعتبر أول تطبيق قانوني للخوارزميات!</p>
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    // 7 أسئلة سهلة
+                    {
+                        question: "ما هو نوع المتغير المناسب لتخزين 'اسم المتهم' في برنامج قانوني؟",
+                        options: {a: "متغير رقمي", b: "متغير نصي (String)", c: "متغير منطقي (Boolean)", d: "متغير مصفوفي"},
+                        answer: "b",
+                        explanation: "المتغير النصي (String) هو المناسب لتخزين الأسماء والعناوين والنصوص.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "إذا أردت تكرار نفس الإجراء لـ 10 متهمين، فأي تركيب برمجي أستخدم؟",
+                        options: {a: "المتغيرات", b: "الحلقات (Loops)", c: "الدوال", d: "الشروط"},
+                        answer: "b",
+                        explanation: "الحلقات (Loops) تستخدم لتكرار مجموعة من التعليمات عدة مرات.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما هي الخاصية الأساسية للخوارزمية التي تضمن أنها لن تستمر إلى ما لا نهاية؟",
+                        options: {a: "الوضوح", b: "التناهي (Finite)", c: "الفعالية", d: "الدقة"},
+                        answer: "b",
+                        explanation: "التناهي تعني أن الخوارزمية يجب أن تنتهي في وقت محدد وليس إلى ما لا نهاية.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "أي من هذه الأمثلة يمثل أفضل استخدام للعبارات الشرطية في البرمجة القانونية؟",
+                        options: {a: "تخزين أسماء القضاة", b: "تحديد العقوبة بناءً على نوع الجريمة", c: "طباعة وثائق القضية", d: "حساب مجموع التعويضات"},
+                        answer: "b",
+                        explanation: "العبارات الشرطية تستخدم لاتخاذ قرارات بناءً على شروط محددة.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما هو الغرض من استخدام الدوال (Functions) في البرمجة؟",
+                        options: {a: "جعل البرنامج أطول", b: "إعادة استخدام الكود وتنظيمه", c: "زيادة تعقيد البرنامج", d: "تخزين البيانات فقط"},
+                        answer: "b",
+                        explanation: "الدوال تسمح بإعادة استخدام الكود وتنظيمه في وحدات مستقلة.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "أي من هذه القيم يمكن تخزينها في متغير منطقي (Boolean)؟",
+                        options: {a: "25", b: "'محمد'", c: "true", d: "[1,2,3]"},
+                        answer: "c",
+                        explanation: "المتغير المنطقي يمكنه تخزين إما true أو false فقط.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما هو الناتج النهائي للخوارزمية؟",
+                        options: {a: "الكود البرمجي", b: "التوثيق", c: "المخرجات (Output)", d: "التصميم"},
+                        answer: "c",
+                        explanation: "الخوارزمية تنتج مخرجات (Output) بناءً على المدخلات والمعالجة.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    
+                    // 8 أسئلة متوسطة
+                    {
+    question: "موظف في محكمة يستخدم نظامًا إلكترونيًا لمتابعة القضايا. لاحظ أن النظام يعمل بشكل جيد مع عدد قليل من القضايا، لكنه يصبح بطيئًا جدًا عند إدخال آلاف القضايا. ما التفسير المنطقي الأدق لهذه المشكلة؟",
+    options: {
+        a: "عدد المستخدمين كبير",
+        b: "زمن معالجة النظام يزداد مع زيادة حجم البيانات",
+        c: "القضايا الجديدة أكثر تعقيدًا قانونيًا",
+        d: "واجهة النظام غير واضحة"
+    },
+    answer: "b",
+    explanation: "المشكلة تتعلق بكيفية تأثر زمن التنفيذ بزيادة حجم البيانات، وهو جوهر تحليل الأداء.",
+    difficulty: "medium",
+    points: 20
+},
+{
+    question: "قاضٍ يعالج قضية معقدة، وكلما واجه نقطة قانونية فرعية، يعود إلى نفس المبدأ القانوني العام لتفسيرها. أي أسلوب تفكير يصف هذا النهج؟",
+    options: {
+        a: "تطبيق خطوات متكررة دون رجوع",
+        b: "الاعتماد على نفس القاعدة لمعالجة أجزاء أصغر من المشكلة",
+        c: "حل كل نقطة بمعزل عن الأخرى",
+        d: "تجاهل القاعدة العامة"
+    },
+    answer: "b",
+    explanation: "هذا النهج يعتمد على الرجوع إلى نفس القاعدة لمعالجة أجزاء متشابهة من المشكلة.",
+    difficulty: "medium",
+    points: 20
+},
+{
+    question: "محامٍ يقرأ عقدًا طويلًا، فيبدأ أولًا بتحديد نوع العقد، ثم ينتقل لتحليل البنود واحدًا تلو الآخر حتى يصل إلى النتيجة النهائية. ما الذي يعبّر عنه هذا الأسلوب؟",
+    options: {
+        a: "قراءة عشوائية",
+        b: "اتباع خطوات منطقية مرتبة",
+        c: "تحليل يعتمد على الحدس",
+        d: "تلخيص غير منهجي"
+    },
+    answer: "b",
+    explanation: "اتباع تسلسل واضح من الخطوات يمثل جوهر التفكير الخوارزمي.",
+    difficulty: "medium",
+    points: 20
+},
+{
+    question: "نظام قانوني إلكتروني إمّا أن يجهّز جميع القواعد والتعليمات قبل بدء العمل، أو يطبّق القاعدة فقط عند الحاجة أثناء العمل. ما الفرق الجوهري بين الحالتين؟",
+    options: {
+        a: "اختلاف في وقت وطريقة التنفيذ",
+        b: "اختلاف في نوع القضايا",
+        c: "اختلاف في الصياغة القانونية",
+        d: "لا يوجد فرق عملي"
+    },
+    answer: "a",
+    explanation: "الفرق مرتبط بكيفية ومتى يتم تطبيق القواعد داخل النظام.",
+    difficulty: "medium",
+    points: 20
+},
+{
+    question: "في قضية تضم عدة متهمين وشهود، يحتاج القاضي إلى فهم العلاقات بينهم (من يعرف من، ومن يتهم من). ما أفضل أسلوب منطقي لتنظيم هذه المعلومات؟",
+    options: {
+        a: "قائمة أسماء فقط",
+        b: "تمثيل يوضح الأشخاص والعلاقات بينهم",
+        c: "نص سردي طويل دون تنظيم",
+        d: "ترتيب الأشخاص حسب العمر"
+    },
+    answer: "b",
+    explanation: "فهم العلاقات يتطلب تمثيلًا يوضح الارتباطات وليس مجرد تخزين أسماء.",
+    difficulty: "medium",
+    points: 20
+},
+{
+    question: "باحث قانوني يريد مراجعة مئات العقود بسرعة، فيضع خطوات ثابتة: البحث عن بنود الجزاء، ثم المدة، ثم شروط الفسخ. ما الذي يعبّر عنه هذا الأسلوب؟",
+    options: {
+        a: "تحليل عشوائي",
+        b: "استخدام إجراء منطقي متكرر",
+        c: "قراءة غير مكتملة",
+        d: "مقارنة قانونية بحتة"
+    },
+    answer: "b",
+    explanation: "اتباع نفس الخطوات مع كل عقد يعكس تفكيرًا خوارزميًا منظمًا.",
+    difficulty: "medium",
+    points: 20
+},
+{
+    question: "نظام إلكتروني يعالج القضايا واحدة تلو الأخرى باستخدام نفس القواعد، بغض النظر عن أسماء الأطراف. ما الفكرة الأساسية وراء هذا التصميم؟",
+    options: {
+        a: "تخصيص النظام لكل قضية",
+        b: "تطبيق نفس القواعد على مدخلات مختلفة",
+        c: "تجاهل خصوصية القضايا",
+        d: "تقليل عدد القضايا"
+    },
+    answer: "b",
+    explanation: "الأنظمة المنطقية تطبق نفس القواعد العامة على حالات مختلفة.",
+    difficulty: "medium",
+    points: 20
+},
+{
+    question: "محكمة تريد تقليل الوقت اللازم لمراجعة الملفات، فتقرر تنظيم البيانات بطريقة تسهّل الوصول إلى المعلومات المطلوبة بسرعة. أي مشكلة تحاول المحكمة معالجتها؟",
+    options: {
+        a: "صياغة الأحكام",
+        b: "كفاءة تنظيم ومعالجة المعلومات",
+        c: "عدد القضاة",
+        d: "لغة كتابة الملفات"
+    },
+    answer: "b",
+    explanation: "تنظيم البيانات يؤثر مباشرة على سرعة وكفاءة الوصول إلى المعلومات.",
+    difficulty: "medium",
+    points: 20
+},
+
+
+                ],
+                fact: "هل تعلم أن أول خوارزمية في التاريخ كتبتها العالمة العربية فاطمة الفهري في القرن التاسع الميلادي لحساب المواريث وفق الشريعة الإسلامية؟ وهذا يعتبر أول تطبيق قانوني للخوارزميات!"
+            },
+            3: {
+                title: "برج الإحصاء 📊",
+                color: "#9b59b6",
+                summary: `
+                   <div class="lesson-content">
+    <h2 class="lesson-title">الإحصاء والتحليل الكمي في العلوم القانونية</h2>
+
+    <p>
+        الإحصاء هو علم جمع البيانات وتنظيمها وتحليلها وتفسيرها من أجل اتخاذ قرارات مبنية على أدلة.
+        في العلوم القانونية، لا يُستخدم الإحصاء لإصدار الأحكام، بل لمساعدة القاضي أو الباحث القانوني
+        على <strong>فهم الأنماط والاتجاهات</strong> وتحليل المعطيات بشكل موضوعي.
+    </p>
+
+    <h3>📌 لماذا يحتاج طالب القانون إلى الإحصاء؟</h3>
+    <ul>
+        <li>تحليل بيانات القضايا والأحكام القضائية</li>
+        <li>دراسة أنماط الجريمة عبر الزمن أو المناطق</li>
+        <li>تقييم فعالية القوانين أو برامج إعادة التأهيل</li>
+        <li>فهم الدراسات القانونية والبحوث الأكاديمية الحديثة</li>
+    </ul>
+
+    <hr>
+
+    <h3>🔢 أولًا: المتغيرات (Variables)</h3>
+    <p>
+        المتغير هو أي خاصية يمكن أن تتغير من حالة إلى أخرى، مثل العمر، نوع الجريمة، أو مدة العقوبة.
+        فهم نوع المتغير مهم جدًا لأنه يحدد نوع التحليل الإحصائي المناسب.
+    </p>
+
+    <h4>1️⃣ حسب طبيعتها</h4>
+    <ul>
+        <li>
+            <strong>متغيرات كمية (Numerical):</strong>
+            تأخذ قيمًا رقمية.
+            <ul>
+                <li>كمية متقطعة: عدد القضايا، عدد الشهود</li>
+                <li>كمية مستمرة: العمر، مدة العقوبة، الزمن</li>
+            </ul>
+        </li>
+        <li>
+            <strong>متغيرات نوعية (Categorical):</strong>
+            تعبّر عن فئات وليس أرقامًا.
+            <ul>
+                <li>اسمية: نوع الجريمة، الجنس</li>
+                <li>ترتيبية: درجة الخطورة (منخفض – متوسط – عالي)</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h4>2️⃣ حسب الدور في التحليل</h4>
+    <ul>
+        <li><strong>متغير مستقل:</strong> السبب أو المؤثر (مثل: نوع الجريمة)</li>
+        <li><strong>متغير تابع:</strong> النتيجة (مثل: مدة العقوبة)</li>
+    </ul>
+
+    <hr>
+
+    <h3>📊 ثانيًا: مقاييس النزعة المركزية</h3>
+    <p>
+        تُستخدم هذه المقاييس لمعرفة القيمة التي تمثل مركز البيانات.
+    </p>
+
+    <ul>
+        <li>
+            <strong>المتوسط الحسابي:</strong><br>
+            مجموع القيم ÷ عدد القيم<br>
+            <em>مثال:</em> عقوبات: 4، 6، 10 → المتوسط = (4+6+10)/3 = 6.67
+        </li>
+        <li>
+            <strong>الوسيط:</strong><br>
+            القيمة التي تقع في منتصف البيانات بعد ترتيبها.<br>
+            يُفضل استخدامه عند وجود قيم متطرفة.
+        </li>
+        <li>
+            <strong>المنوال:</strong><br>
+            القيمة الأكثر تكرارًا في البيانات.
+        </li>
+    </ul>
+
+    <hr>
+
+    <h3>📈 ثالثًا: مقاييس التشتت</h3>
+    <p>
+        لا يكفي معرفة المتوسط، بل نحتاج لمعرفة مدى اختلاف القيم عنه.
+    </p>
+
+    <ul>
+        <li><strong>المدى:</strong> أكبر قيمة − أصغر قيمة</li>
+        <li>
+            <strong>الانحراف المعياري:</strong>
+            يقيس مدى تشتت القيم حول المتوسط.
+            كلما كان صغيرًا، كانت الأحكام أو البيانات أكثر تجانسًا.
+        </li>
+        <li><strong>التباين:</strong> مربع الانحراف المعياري</li>
+    </ul>
+
+    <hr>
+
+    <h3>🎲 رابعًا: الاحتمالات (Probability)</h3>
+    <p>
+        الاحتمال هو مقياس لمدى إمكانية حدوث حدث ما، وتكون قيمته بين 0 و1.
+    </p>
+
+    <p>
+        <strong>قانون الاحتمال البسيط:</strong><br>
+        احتمال الحدث = عدد الحالات الممكنة للحدث ÷ عدد الحالات الكلية
+    </p>
+
+    <p>
+        <em>مثال قانوني:</em><br>
+        إذا كان 2 من أصل 100 شخص لهم نفس البصمة الوراثية،
+        فإن احتمال التطابق العشوائي = 2 ÷ 100 = 0.02 (أي 2%)
+    </p>
+
+    <p>
+        تُستخدم الاحتمالات في:
+        <ul>
+            <li>تقييم قوة الأدلة العلمية (DNA، بصمات)</li>
+            <li>تحليل المخاطر القانونية</li>
+            <li>فهم درجة عدم اليقين في القضايا</li>
+        </ul>
+    </p>
+
+    <hr>
+
+    <h3>🧪 خامسًا: الاختبارات الإحصائية (فكرة عامة)</h3>
+    <p>
+        الاختبارات الإحصائية تُستخدم لمعرفة هل الفرق أو العلاقة بين متغيرات
+        حقيقية أم حدثت بالصدفة.
+    </p>
+
+    <ul>
+        <li><strong>كاي مربع:</strong> علاقة بين متغيرات نوعية</li>
+        <li><strong>معامل الارتباط:</strong> قوة العلاقة بين متغيرين كميين</li>
+        <li><strong>تحليل التباين (ANOVA):</strong> مقارنة متوسطات عدة مجموعات</li>
+    </ul>
+
+
+                        <div class="fact-section">
+                            <h3 class="fact-title"><i class="fas fa-lightbulb"></i> معلومة شيقة</h3>
+                            <p class="fact-content">هل تعلم أن أول استخدام للإحصاء في القانون كان في فرنسا عام 1827 عندما استخدم المحامي أندريه-ميشيل غيري بيانات إحصائية لإثبات أن معظم المتهمين الذين يحكم عليهم بالإعدام ينتمون للطبقات الفقيرة، مما ساهم في إلغاء عقوبة الإعدام في بعض الجرائم؟</p>
+                        </div>
+                    </div>
+                `,
+                questions: [
+                    // 7 أسئلة سهلة
+                    
+
+{
+  question: "باحث قانوني يجمع بيانات عن مدة العقوبة في قضايا مختلفة. لماذا تُعد مدة العقوبة متغيرًا كميًا؟",
+  options: {
+    a: "لأنها تُكتب في نص الحكم",
+    b: "لأنها تُقاس بالأرقام ويمكن مقارنتها",
+    c: "لأنها تختلف من قاضٍ لآخر",
+    d: "لأنها مرتبطة بالقانون الجنائي"
+  },
+  answer: "b",
+  explanation: "المتغير الكمي هو الذي يمكن قياسه بالأرقام وتحليله حسابيًا.",
+                        difficulty: "easy",
+                        points: 10
+},
+{
+  question: "في دراسة قانونية، تم تصنيف القضايا حسب نوع الجريمة (سرقة، احتيال، اعتداء). ما نوع هذا المتغير؟",
+  options: {
+    a: "كمي",
+    b: "نوعي اسمي",
+    c: "نوعي ترتيبي",
+    d: "متغير تابع"
+  },
+  answer: "b",
+  explanation: "نوع الجريمة فئة بدون ترتيب عددي، لذا فهو متغير نوعي اسمي.",
+                        difficulty: "easy",
+                        points: 10
+},
+{
+  question: "لماذا لا يكفي استخدام المتوسط الحسابي وحده لوصف بيانات العقوبات؟",
+  options: {
+    a: "لأن المتوسط لا يستخدم في القانون",
+    b: "لأنه قد يتأثر بقيم عقوبات مرتفعة جدًا أو منخفضة جدًا",
+    c: "لأنه صعب الحساب",
+    d: "لأنه غير معترف به إحصائيًا"
+  },
+  answer: "b",
+  explanation: "المتوسط حساس للقيم المتطرفة، وقد لا يمثل الحالة النموذجية بدقة.",
+                        difficulty: "easy",
+                        points: 10
+},
+{
+  question: "إذا أراد قاضٍ معرفة العقوبة الأكثر شيوعًا في نوع معين من القضايا، أي مقياس يستخدم؟",
+  options: {
+    a: "المتوسط",
+    b: "الوسيط",
+    c: "المنوال",
+    d: "المدى"
+  },
+  answer: "c",
+  explanation: "المنوال يعبّر عن القيمة الأكثر تكرارًا.",
+                        difficulty: "easy",
+                        points: 10
+},
+{
+  question: "ما الفائدة الأساسية من حساب المدى في بيانات العقوبات؟",
+  options: {
+    a: "معرفة العقوبة النموذجية",
+    b: "معرفة مدى الاختلاف بين أقصى وأدنى عقوبة",
+    c: "معرفة عدد القضايا",
+    d: "معرفة نوع الجريمة"
+  },
+  answer: "b",
+  explanation: "المدى يوضح اتساع القيم بين الحد الأدنى والحد الأقصى.",
+                        difficulty: "easy",
+                        points: 10
+},
+{
+  question: "أي من التالي يُعد متغيرًا نوعيًا ترتيبيًا؟",
+  options: {
+    a: "اسم المتهم",
+    b: "درجة الخطورة (منخفض – متوسط – عالي)",
+    c: "مدة العقوبة",
+    d: "عدد الشهود"
+  },
+  answer: "b",
+  explanation: "له فئات مرتبة دون قياس رقمي دقيق.",
+                        difficulty: "easy",
+                        points: 10
+},
+{
+  question: "ما الهدف العام من استخدام الإحصاء في الدراسات القانونية؟",
+  options: {
+    a: "استبدال القاضي",
+    b: "إصدار الأحكام تلقائيًا",
+    c: "تحليل البيانات ودعم الفهم الموضوعي",
+    d: "تعقيد البحث القانوني"
+  },
+  answer: "c",
+  explanation: "الإحصاء أداة تحليل ودعم للقرار وليس بديلاً عنه.",
+                        difficulty: "easy",
+                        points: 10
+},
+
+                    
+                    // 8 أسئلة متوسطة
+                   {
+  question: "في دراسة عن العقوبات، وُجدت بعض القضايا بعقوبات مرتفعة جدًا مقارنة بالبقية. أي مقياس أنسب لتمثيل العقوبة النموذجية؟",
+  options: {
+    a: "المتوسط الحسابي",
+    b: "الوسيط",
+    c: "المنوال",
+    d: "المدى"
+  },
+  answer: "b",
+  explanation: "الوسيط أقل تأثرًا بالقيم المتطرفة، لذا يكون أدق في هذه الحالة.",
+                        difficulty: "medium",
+                        points: 20
+},
+{
+  question: "باحث لاحظ أن الانحراف المعياري لعقوبات قاضٍ معين منخفض. ماذا يعني ذلك؟",
+  options: {
+    a: "القاضي يصدر أحكامًا عشوائية",
+    b: "العقوبات متقاربة ومتجانسة",
+    c: "العقوبات مرتفعة",
+    d: "عدد القضايا قليل"
+  },
+  answer: "b",
+  explanation: "انخفاض الانحراف المعياري يدل على تجانس القيم.",
+                        difficulty: "medium",
+                        points: 20
+},
+{
+  question: "أي موقف يستدعي استخدام اختبار كاي مربع؟",
+  options: {
+    a: "العلاقة بين العمر ومدة العقوبة",
+    b: "العلاقة بين نوع الجريمة ونتيجة القضية",
+    c: "حساب متوسط العقوبات",
+    d: "قياس تشتت الأحكام"
+  },
+  answer: "b",
+  explanation: "كاي مربع يُستخدم للعلاقة بين متغيرين نوعيين.",
+                        difficulty: "medium",
+                        points: 20
+},
+{
+  question: "ما الفكرة الأساسية من اختبار الفرضية الصفرية؟",
+  options: {
+    a: "إثبات وجود فرق دائمًا",
+    b: "افتراض عدم وجود فرق لاختباره إحصائيًا",
+    c: "إلغاء الدراسة",
+    d: "تأكيد النتيجة مسبقًا"
+  },
+  answer: "b",
+  explanation: "نبدأ بافتراض عدم وجود فرق ثم نتحقق منه.",
+                        difficulty: "medium",
+                        points: 20
+},
+{
+  question: "إذا أظهر تحليل إحصائي أن النتيجة ذات دلالة إحصائية عند 0.05، ماذا يعني ذلك؟",
+  options: {
+    a: "النتيجة مؤكدة 100%",
+    b: "احتمال الخطأ 5%",
+    c: "النتيجة غير مهمة",
+    d: "الدراسة خاطئة"
+  },
+  answer: "b",
+  explanation: "هناك احتمال 5% أن تكون النتيجة بسبب الصدفة.",
+                        difficulty: "medium",
+                        points: 20
+},
+{
+  question: "متى يكون استخدام معامل الارتباط مناسبًا؟",
+  options: {
+    a: "لدراسة العلاقة بين متغيرين كميين",
+    b: "لدراسة نوع الجريمة",
+    c: "لحساب المتوسط",
+    d: "لتصنيف القضايا"
+  },
+  answer: "a",
+  explanation: "الارتباط يقيس قوة واتجاه العلاقة بين متغيرين كميين.",
+                        difficulty: "medium",
+                        points: 20
+},
+{
+  question: "لماذا يجب على القانوني الحذر عند تفسير وجود علاقة إحصائية؟",
+  options: {
+    a: "لأن العلاقة لا تعني بالضرورة السببية",
+    b: "لأن الإحصاء غير دقيق",
+    c: "لأن القوانين ثابتة",
+    d: "لأن الأرقام غير مهمة"
+  },
+  answer: "a",
+  explanation: "العلاقة الإحصائية لا تثبت أن أحد المتغيرين سبب الآخر.",
+                        difficulty: "medium",
+                        points: 20
+},
+{
+  question: "في أي حالة يكون استخدام الاحتمالات مفيدًا قانونيًا؟",
+  options: {
+    a: "كتابة الحكم",
+    b: "تقييم قوة الأدلة العلمية",
+    c: "اختيار القاضي",
+    d: "تحديد نص القانون"
+  },
+  answer: "b",
+  explanation: "الاحتمالات تساعد في تقييم مدى قوة الدليل.",
+                        difficulty: "medium",
+                        points: 20
+},
+ 
+
+                ],
+                fact: "هل تعلم أن SPSS كان في الأصل يسمى 'الحزمة الإحصائية للعلوم الاجتماعية' (Statistical Package for the Social Sciences)؟ وقد طور عام 1968 ويستخدم الآن في أكثر من 90% من البحوث الأكاديمية والاستشارات القانونية!"
+            },
+
+          4: {
+    title: "منجم Excel 📈",
+    color: "#2ecc71",
+    summary: `
+        <div class="level-summary">
+            <h3>Excel للتحليل القانوني وإدارة البيانات القضائية</h3>
+
+            <p>
+                يُعد برنامج <strong>Microsoft Excel</strong> من أهم الأدوات الرقمية التي يحتاجها طالب القانون
+                في مسيرته الجامعية والمهنية. لا يُستخدم Excel هنا كأداة برمجية معقدة،
+                بل كوسيلة عملية لتنظيم البيانات القانونية، تحليلها بشكل أولي،
+                وتحويل الأرقام إلى جداول ورسوم تساعد على الفهم واتخاذ القرار.
+            </p>
+
+            <p>
+                في المجال القانوني، يُستخدم Excel في:
+            </p>
+            <ul>
+                <li>تنظيم بيانات القضايا والاستبيانات</li>
+                <li>حساب المجاميع والمتوسطات والتكرارات</li>
+                <li>تحليل أولي للمعطيات الإحصائية</li>
+                <li>إعداد تقارير وجداول واضحة للإدارة أو البحث</li>
+            </ul>
+
+            <p>
+                يمكن تشبيه Excel بـ <strong>الموظف العملي في المكتب القانوني</strong>:
+                ينظم الملفات، يحسب، ويلخص البيانات، لكنه لا يفسر القانون ولا يصدر الأحكام.
+            </p>
+
+            <hr>
+
+            <h4>📁 بنية العمل في Excel</h4>
+            <p>
+                يتكوّن ملف Excel (المصنف) من عدة أوراق عمل.
+                كل ورقة تحتوي على صفوف وأعمدة، وكل خلية تمثل تقاطع صف مع عمود (مثل A1).
+            </p>
+            <p>
+                في التطبيقات القانونية:
+            </p>
+            <ul>
+                <li>كل صف قد يمثل قضية أو فردًا في استبيان</li>
+                <li>كل عمود يمثل متغيرًا مثل: العمر، نوع الجريمة، مدة العقوبة</li>
+            </ul>
+
+            <hr>
+
+            <h4>➗ الدوال والصيغ الحسابية</h4>
+            <p>
+                تُستخدم الصيغ في Excel لإجراء الحسابات، وتبدأ دائمًا بعلامة (=).
+                الهدف ليس حفظ الصيغ، بل فهم ماذا نحسب ولماذا.
+            </p>
+            <ul>
+                <li><strong>SUM</strong>: حساب مجموع القيم (مثل مجموع التعويضات)</li>
+                <li><strong>AVERAGE</strong>: حساب المتوسط (مثل متوسط مدة العقوبة)</li>
+                <li><strong>COUNT</strong>: عدّ القيم الرقمية (عدد القضايا)</li>
+            </ul>
+
+            <hr>
+
+            <h4>🔀 الدالة الشرطية IF</h4>
+            <p>
+                دالة IF تُستخدم لاتخاذ قرار بناءً على شرط،
+                وهي تشبه المنطق القانوني القائم على الشروط.
+            </p>
+            <p>
+                مثال: تصنيف القضايا إلى "طويلة" أو "قصيرة" حسب مدة العقوبة.
+            </p>
+
+            <hr>
+
+            <h4>📊 الجداول المحورية (Pivot Tables)</h4>
+            <p>
+                الجداول المحورية من أقوى أدوات Excel،
+                وتسمح بتلخيص كميات كبيرة من البيانات بسرعة ودون حسابات يدوية.
+            </p>
+            <ul>
+                <li>عدد القضايا حسب المحكمة</li>
+                <li>متوسط العقوبة حسب نوع الجريمة</li>
+                <li>مقارنة البيانات حسب السنوات</li>
+            </ul>
+            <p>
+                تُستخدم الجداول المحورية بكثرة في التقارير القضائية والإدارية.
+            </p>
+
+            <hr>
+
+            <h4>📉 الرسوم البيانية والتخيل</h4>
+            <p>
+                تساعد الرسوم البيانية على تحويل الأرقام إلى صور واضحة وسهلة الفهم.
+            </p>
+            <ul>
+                <li>المخطط الخطي: لعرض تطور القضايا عبر الزمن</li>
+                <li>المخطط العمودي: للمقارنة بين محاكم أو سنوات</li>
+                <li>المخطط الدائري: لتوزيع أنواع الجرائم</li>
+            </ul>
+
+            <hr>
+
+            <h4>⚙️ الماكرو (Macros)</h4>
+            <p>
+                الماكرو هو أداة تسمح بتسجيل سلسلة من الخطوات المتكررة
+                (تنسيق، فرز، طباعة) ثم تنفيذها تلقائيًا.
+            </p>
+            <p>
+                في هذا المستوى، الهدف هو فهم فكرة الأتمتة وتوفير الوقت،
+                دون الدخول في برمجة معقدة.
+            </p>
+
+            <hr>
+
+            <h4>📐 الانحدار الخطي البسيط</h4>
+            <p>
+                يُستخدم الانحدار الخطي لدراسة العلاقة بين متغيرين،
+                مثل العلاقة بين مدة المحاكمة ومستوى الرضا.
+            </p>
+            <p>
+                في Excel، يُستخدم الانحدار للفهم والاستكشاف،
+                وليس لإثبات سببية قانونية قاطعة.
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>ملاحظة تربوية:</strong><br>
+                Excel أداة مساعدة لتحليل وتنظيم البيانات القانونية،
+                وليس بديلاً عن التحليل القانوني أو القرار القضائي.
+            </p>
+
+            <p>ستجد في هذا المستوى 20 سؤالاً مقسمة إلى:</p>
+            <p>
+                <span class="difficulty-indicator easy">7 أسئلة سهلة</span>
+                <span class="difficulty-indicator medium">8 أسئلة متوسطة</span>
+                <span class="difficulty-indicator hard">5 أسئلة صعبة</span>
+            </p>
+        </div>
+    `,
+
+                questions: [
+                    // 7 أسئلة سهلة
+                    {
+                        question: "ما هي الدالة المستخدمة لحساب 'المتوسط الحسابي' لقيم في خلايا من B2 إلى B10؟",
+                        options: {a: "=SUM(B2:B10)", b: "=AVERAGE(B2:B10)", c: "=COUNT(B2:B10)", d: "=MAX(B2:B10)"},
+                        answer: "b",
+                        explanation: "دالة AVERAGE() تحسب المتوسط الحسابي لمجموعة من القيم.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "إذا أردت البحث عن عقوبة جريمة 'السرقة' في جدول يبدأ من A1 إلى D100، فأي دالة تستخدم؟",
+                        options: {a: "=IF(A1, 'السرقة')", b: "=VLOOKUP('السرقة', A1:D100, 3, FALSE)", c: "=SUM(A1:D100)", d: "=COUNT(A1:D100)"},
+                        answer: "b",
+                        explanation: "دالة VLOOKUP() تبحث عن قيمة في العمود الأول من جدول وتُرجع قيمة من عمود محدد.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما هي الأداة في Excel التي تسمح بتلخيص وتحليل كميات كبيرة من البيانات بسرعة وإنشاء تقارير تفاعلية؟",
+                        options: {a: "المخططات البيانية", b: "الجداول المحورية Pivot Tables", c: "التنسيق الشرطي", d: "الفرز والتصفية"},
+                        answer: "b",
+                        explanation: "الجداول المحورية تتيح تلخيص وتحليل البيانات الضخمة بطرق مختلفة وإنشاء تقارير تفاعلية.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "أي نوع من المخططات البيانية هو الأنسب لعرض 'تطور عدد القضايا على مدى 10 سنوات'؟",
+                        options: {a: "المخطط العمودي", b: "المخطط الدائري", c: "المخطط الخطي", d: "المخطط المبعثر"},
+                        answer: "c",
+                        explanation: "المخطط الخطي هو الأنسب لعرض الاتجاهات والتغيرات عبر الزمن.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما هي الدالة المستخدمة لحساب 'مجموع' القيم في نطاق محدد؟",
+                        options: {a: "=AVERAGE()", b: "=COUNT()", c: "=SUM()", d: "=MAX()"},
+                        answer: "c",
+                        explanation: "دالة SUM() تحسب مجموع القيم في نطاق محدد.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "كيف يمكن تحديد جميع القيم التي تزيد عن 100 في عمود العقوبات؟",
+                        options: {a: "استخدام التنسيق الشرطي (Conditional Formatting)", b: "حذف العمود", c: "تغيير لون الورقة", d: "طباعة الورقة"},
+                        answer: "a",
+                        explanation: "التنسيق الشرطي يسمح بتحديد أو تنسيق الخلايا بناءً على شروط محددة، مثل تحديد القيم التي تزيد عن 100.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    {
+                        question: "ما هو الغرض من استخدام دالة COUNT() في Excel؟",
+                        options: {a: "حساب عدد الخلايا التي تحتوي على أرقام في نطاق محدد", b: "حساب مجموع القيم", c: "حساب المتوسط", d: "البحث عن نص"},
+                        answer: "a",
+                        explanation: "دالة COUNT() تحسب عدد الخلايا التي تحتوي على أرقام في نطاق محدد.",
+                        difficulty: "easy",
+                        points: 10
+                    },
+                    
+                    // 8 أسئلة متوسطة
+                    {
+                        question: "ما الفرق بين دالة VLOOKUP و HLOOKUP في Excel؟",
+                        options: {a: "VLOOKUP تبحث عمودياً وHLOOKUP تبحث أفقياً", b: "لا فرق بينهما", c: "VLOOKUP للقيم الصغيرة وHLOOKUP للكبيرة", d: "VLOOKUP أسرع من HLOOKUP"},
+                        answer: "a",
+                        explanation: "VLOOKUP تبحث عن قيمة في عمود معين (بحث عمودي)، بينما HLOOKUP تبحث عن قيمة في صف معين (بحث أفقي).",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "كيف يمكن استخدام 'التنسيق الشرطي' (Conditional Formatting) لتسليط الضوء على القضايا التي تتجاوز مدة المحاكمة 6 أشهر؟",
+                        options: {a: "تحديد خلايا عمود المدة وتطبيق تنسيق شرطي لقيم أكبر من 6", b: "تغيير لون الورقة كلها", c: "حذف القضايا الطويلة", d: "طباعة القائمة فقط"},
+                        answer: "a",
+                        explanation: "يمكن استخدام التنسيق الشرطي لتحديد خلايا عمود مدة المحاكمة وتطبيق تنسيق (مثل لون خلفية) على القيم التي تزيد عن 6 أشهر.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "ما هو 'الجدول المحوري' (Pivot Table) وكيف يمكن استخدامه في تحليل توزيع القضايا حسب المحكمة والسنة؟",
+                        options: {a: "أداة تلخيص بيانات تسمح بسحب المتغيرات إلى مناطق صفوف، أعمدة، وقيم", b: "جدول عادي", c: "جدول للصور فقط", d: "جدول ثابت لا يتغير"},
+                        answer: "a",
+                        explanation: "الجدول المحوري يسمح بسحب المتغيرات (مثل المحكمة إلى الصفوف، السنة إلى الأعمدة، وعدد القضايا إلى القيم) لتحليل توزيع القضايا.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "ما هي دالة IF() وكيف يمكن استخدامها في تصنيف القضايا بناءً على قيمة التعويض؟",
+                        options: {a: "دالة شرطية ترجع قيمة إذا كان الشرط صحيحاً وقيمة أخرى إذا كان خطأ", b: "دالة جمع فقط", c: "دالة بحث", d: "دالة تنسيق"},
+                        answer: "a",
+                        explanation: "دالة IF() ترجع قيمة إذا كان الشرط صحيحاً وقيمة أخرى إذا كان خطأ، مثلاً: =IF(B2>10000, 'كبير', 'صغير') لتصنيف التعويضات.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "كيف يمكن استخدام 'التحقق من صحة البيانات' (Data Validation) لضمان إدخال قيم صحيحة في عمود 'نوع الجريمة'؟",
+                        options: {a: "إنشاء قائمة منسدلة بالقيم المسموحة (سرقة، نصب، قتل...)", b: "منع الإدخال تماماً", c: "حذف العمود", d: "تغيير لون العمود"},
+                        answer: "a",
+                        explanation: "التحقق من صحة البيانات يسمح بإنشاء قائمة منسدلة بالقيم المسموحة فقط، مما يضمن إدخال قيم صحيحة في عمود نوع الجريمة.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "ما هو الفرق بين المرجع النسبي (Relative Reference) والمرجع المطلق (Absolute Reference) في Excel؟",
+                        options: {a: "النسبي يتغير عند النسخ والمطلق يبقى ثابتاً", b: "لا فرق بينهما", c: "النسبي للأرقام والمطلق للنصوص", d: "النسبي أسرع من المطلق"},
+                        answer: "a",
+                        explanation: "المرجع النسبي (مثل A1) يتغير عند نسخ الصيغة، بينما المرجع المطلق (مثل $A$1) يبقى ثابتاً.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "كيف يمكن استخدام دالة SUMIF() لجمع تعويضات قضايا نوعها 'تعويض معنوي' فقط؟",
+                        options: {a: "=SUMIF(نطاق_النوع, 'تعويض معنوي', نطاق_القيمة)", b: "=SUM(نطاق_القيمة)", c: "=AVERAGE(نطاق_القيمة)", d: "=COUNT(نطاق_النوع)"},
+                        answer: "a",
+                        explanation: "دالة SUMIF() تجمع القيم في نطاق_القيمة إذا كانت الخلايا المقابلة في نطاق_النوع تساوي 'تعويض معنوي'.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    {
+                        question: "ما هو 'الماكرو' (Macro) في Excel وكيف يمكن أن يساعد في أتمتة إعداد تقارير القضايا الأسبوعية؟",
+                        options: {a: "تسجيل لسلسلة من الأوامر يمكن تشغيلها بنقرة زر لأتمتة المهام المتكررة", b: "صورة صغيرة", c: "صوت في Excel", d: "نوع من المخططات"},
+                        answer: "a",
+                        explanation: "الماكرو يسجل سلسلة من الأوامر (مثل تنسيق، فرز، طباعة) يمكن تشغيلها بنقرة زر لأتمتة إعداد تقارير القضايا الأسبوعية.",
+                        difficulty: "medium",
+                        points: 20
+                    },
+                    
+                ],
+                fact: "هل تعلم أن Excel يمكنه معالجة أكثر من مليون صف و16 ألف عمود في ورقة عمل واحدة؟ وهو يستخدم في تحليل قواعد بيانات القضايا الضخمة في المحاكم الكبرى حول العالم!"
+            },
+
+            5: {
+                title: "مختبر SPSS 📑",
+                color: "#f39c12",
+                summary: `
+        <div class="level-summary">
+            <h3>SPSS لتحليل الاستبيانات والبحوث القانونية</h3>
+
+            <p>
+                يُعد برنامج <strong>SPSS</strong> من أهم البرامج الإحصائية المستخدمة في
+                البحوث الاجتماعية والقانونية. لا يهدف هذا المحور إلى تحويل طالب القانون
+                إلى مختص إحصاء، بل إلى تمكينه من <strong>فهم الاستبيانات، تنظيم بياناتها،
+                وتحليلها بشكل علمي يدعم البحث القانوني واتخاذ القرار</strong>.
+            </p>
+
+            <p>
+                إذا كان Excel هو الأداة العملية لتنظيم البيانات،
+                فإن <strong>SPSS هو المستشار الإحصائي</strong> الذي يساعد على:
+            </p>
+            <ul>
+                <li>تحليل نتائج الاستبيانات القانونية والاجتماعية</li>
+                <li>استخراج الاتجاهات العامة والأنماط</li>
+                <li>دراسة العلاقات والفروقات بين المتغيرات</li>
+                <li>إعداد بحوث أكاديمية قائمة على بيانات ميدانية</li>
+            </ul>
+
+            <hr>
+
+            <h4>📝 أولًا: ما هو الاستبيان؟</h4>
+            <p>
+                الاستبيان هو أداة لجمع البيانات حول آراء، مواقف، أو خصائص
+                مجموعة من الأفراد (طلبة، قضاة، محامين، متقاضين…).
+            </p>
+            <p>
+                في البحوث القانونية، يُستخدم الاستبيان لدراسة موضوعات مثل:
+            </p>
+            <ul>
+                <li>رضا المتقاضين عن العدالة</li>
+                <li>فعالية القوانين أو الإجراءات</li>
+                <li>اتجاهات الرأي حول ظواهر قانونية أو اجتماعية</li>
+            </ul>
+
+            <p>
+                نجاح التحليل الإحصائي يبدأ من <strong>بناء استبيان جيد</strong>.
+            </p>
+
+            <hr>
+
+            <h4>🏗️ ثانيًا: كيف نبني استبيانًا جيدًا؟</h4>
+            <p>
+                عند تصميم الاستبيان، يجب على طالب القانون مراعاة:
+            </p>
+            <ul>
+                <li>وضوح الأسئلة وبساطة صياغتها</li>
+                <li>تحديد نوع السؤال (مغلق، متعدد الاختيارات، مقياس)</li>
+                <li>ربط كل سؤال بهدف البحث</li>
+                <li>تجنب الأسئلة الموجهة أو الغامضة</li>
+            </ul>
+
+            <p>
+                كل سؤال في الاستبيان سيصبح لاحقًا <strong>متغيرًا إحصائيًا</strong>
+                داخل برنامج SPSS.
+            </p>
+
+            <hr>
+
+            <h4>🧩 ثالثًا: لماذا نستخدم SPSS في تحليل الاستبيانات؟</h4>
+            <p>
+                بعد جمع الاستبيانات، لا يمكن تحليلها يدويًا إذا كان عددها كبيرًا.
+                هنا يأتي دور SPSS.
+            </p>
+
+            <p>
+                يساعد SPSS على:
+            </p>
+            <ul>
+                <li>تحويل الإجابات إلى بيانات رقمية منظمة</li>
+                <li>تقليل الأخطاء البشرية في الحساب</li>
+                <li>الحصول على نتائج دقيقة وسريعة</li>
+                <li>إخراج جداول ورسوم إحصائية جاهزة للتفسير</li>
+            </ul>
+
+            <hr>
+
+            <h4>🧱 رابعًا: التعرف على بيئة العمل في SPSS</h4>
+            <p>
+                يعمل SPSS من خلال نافذتين أساسيتين:
+            </p>
+            <ul>
+                <li>
+                    <strong>Variable View:</strong>
+                    لتعريف المتغيرات (اسم المتغير، نوعه، القيم، مستوى القياس)
+                </li>
+                <li>
+                    <strong>Data View:</strong>
+                    لإدخال البيانات (كل صف = مفردة، كل عمود = متغير)
+                </li>
+            </ul>
+
+            <p>
+                هذه الخطوة أساسية، لأن أي خطأ في تعريف المتغيرات
+                يؤدي إلى نتائج غير دقيقة.
+            </p>
+
+            <hr>
+
+            <h4>🔢 خامسًا: تعريف المتغيرات في SPSS</h4>
+            <p>
+                عند إدخال الاستبيان في SPSS، يجب:
+            </p>
+            <ul>
+                <li>تسمية كل متغير باسم مختصر وواضح</li>
+                <li>تحديد نوع المتغير (رقمي أو نصي)</li>
+                <li>تعريف القيم (مثل: 1 = موافق، 2 = غير موافق)</li>
+                <li>تحديد مستوى القياس (اسمي – ترتيبي – قياسي)</li>
+            </ul>
+
+            <p>
+                هذه المرحلة تُمثل الجسر بين الاستبيان الورقي والتحليل الإحصائي.
+            </p>
+
+            <hr>
+
+            <h4>🧹 سادسًا: تنظيف البيانات قبل التحليل</h4>
+            <p>
+                قبل البدء في التحليل، يجب التأكد من جودة البيانات:
+            </p>
+            <ul>
+                <li>التحقق من القيم المفقودة</li>
+                <li>اكتشاف القيم غير المنطقية</li>
+                <li>تصحيح الأخطاء أو استبعاد الحالات غير الصالحة</li>
+            </ul>
+
+            <p>
+                هذه الخطوة ضرورية لضمان أن النتائج تعكس الواقع بدقة.
+            </p>
+
+            <hr>
+
+            <h4>📊 سابعًا: التحليل الإحصائي في SPSS (فكرة عامة)</h4>
+            <p>
+                في هذا المستوى، نركز على فهم فكرة التحليل وليس تعقيده:
+            </p>
+            <ul>
+                <li>التكرارات والنسب المئوية</li>
+                <li>المتوسطات والانحراف المعياري</li>
+                <li>العلاقات البسيطة بين المتغيرات</li>
+            </ul>
+
+            <p>
+                الهدف هو تمكين طالب القانون من قراءة نتائج SPSS
+                وفهمها وتفسيرها بشكل نقدي.
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>ملاحظة تربوية:</strong><br>
+                SPSS أداة تحليل علمي تدعم البحث القانوني،
+                لكنه لا يصدر استنتاجات قانونية بمفرده.
+                دور القانوني هو تفسير النتائج في ضوء النصوص والواقع.
+            </p>
+
+            <p>ستجد في هذا المستوى 20 سؤالاً مقسمة إلى:</p>
+            <p>
+                <span class="difficulty-indicator easy">7 أسئلة سهلة</span>
+                <span class="difficulty-indicator medium">8 أسئلة متوسطة</span>
+                <span class="difficulty-indicator hard">5 أسئلة صعبة</span>
+            </p>
+        </div>`,
+               questions: [
+
+/* ======================
+   7 أسئلة سهلة
+====================== */
+
+{
+  question: "ما الهدف الأساسي من استخدام برنامج SPSS في البحوث القانونية؟",
+  options: {
+    a: "كتابة القوانين",
+    b: "تحليل بيانات الاستبيانات بشكل علمي",
+    c: "إصدار الأحكام القضائية",
+    d: "تنسيق النصوص القانونية"
+  },
+  answer: "b",
+  explanation: "SPSS يُستخدم لتحليل بيانات الاستبيانات والبحوث الاجتماعية والقانونية وليس لاتخاذ قرارات قضائية.",
+  difficulty: "easy",
+  points: 10
+},
+{
+  question: "في SPSS، أي نافذة نستخدمها لتعريف خصائص المتغيرات مثل الاسم، النوع، والقيم؟",
+  options: {
+    a: "Data View",
+    b: "Variable View",
+    c: "Output Viewer",
+    d: "Syntax Editor"
+  },
+  answer: "b",
+  explanation: "Variable View هي النافذة المخصصة لتعريف خصائص المتغيرات.",
+  difficulty: "easy",
+  points: 10
+},
+{
+  question: "في إدخال بيانات الاستبيان إلى SPSS، ماذا يمثل كل صف في Data View؟",
+  options: {
+    a: "متغيرًا",
+    b: "سؤالًا",
+    c: "مفردة واحدة من العينة",
+    d: "نتيجة التحليل"
+  },
+  answer: "c",
+  explanation: "كل صف يمثل مفردة واحدة (مشارك واحد أو استبيان واحد).",
+  difficulty: "easy",
+  points: 10
+},
+{
+  question: "لماذا نستخدم ترميز القيم (مثل 1 = موافق، 2 = غير موافق) في SPSS؟",
+  options: {
+    a: "لتسهيل التحليل الإحصائي",
+    b: "لتقليل حجم الملف",
+    c: "لجعل البيانات سرية",
+    d: "لأسباب شكلية فقط"
+  },
+  answer: "a",
+  explanation: "SPSS يعتمد على القيم الرقمية، والترميز يسهل التحليل الإحصائي.",
+  difficulty: "easy",
+  points: 10
+},
+{
+  question: "أي أمر في SPSS يُستخدم لحساب التكرارات والنسب المئوية؟",
+  options: {
+    a: "Descriptives",
+    b: "Frequencies",
+    c: "Crosstabs",
+    d: "Means"
+  },
+  answer: "b",
+  explanation: "Frequencies يُستخدم لحساب التكرارات والنسب المئوية.",
+  difficulty: "easy",
+  points: 10
+},
+{
+  question: "ما الفرق الأساسي بين Data View و Variable View؟",
+  options: {
+    a: "لا فرق بينهما",
+    b: "Data View لإدخال البيانات وVariable View لتعريف المتغيرات",
+    c: "Data View للرسوم وVariable View للنتائج",
+    d: "Variable View للعرض فقط"
+  },
+  answer: "b",
+  explanation: "Variable View لتعريف المتغيرات وData View لإدخال البيانات.",
+  difficulty: "easy",
+  points: 10
+},
+{
+  question: "ما الخطوة الأولى قبل البدء في تحليل بيانات الاستبيان في SPSS؟",
+  options: {
+    a: "اختيار الاختبار الإحصائي",
+    b: "تنظيف البيانات والتأكد من صحتها",
+    c: "رسم المخططات",
+    d: "كتابة التقرير"
+  },
+  answer: "b",
+  explanation: "تنظيف البيانات ضروري لضمان نتائج صحيحة وموثوقة.",
+  difficulty: "easy",
+  points: 10
+},
+
+/* ======================
+   8 أسئلة متوسطة
+====================== */
+
+{
+  question: "باحث قانوني صمّم استبيانًا بأسئلة غامضة. ما أثر ذلك على نتائج SPSS؟",
+  options: {
+    a: "لا يؤثر على النتائج",
+    b: "يؤدي إلى نتائج غير دقيقة أو مضللة",
+    c: "يحسن التحليل",
+    d: "يسرّع الحسابات"
+  },
+  answer: "b",
+  explanation: "جودة نتائج SPSS تعتمد على جودة تصميم الاستبيان.",
+  difficulty: "medium",
+  points: 20
+},
+{
+  question: "متى نستخدم Crosstabs في SPSS؟",
+  options: {
+    a: "لدراسة العلاقة بين متغيرين نوعيين",
+    b: "لحساب المتوسط",
+    c: "لدراسة متغير واحد فقط",
+    d: "لإدخال البيانات"
+  },
+  answer: "a",
+  explanation: "Crosstabs تُستخدم لدراسة العلاقة بين متغيرين فئويين.",
+  difficulty: "medium",
+  points: 20
+},
+{
+  question: "ما الفائدة من تمثيل نتائج الاستبيان في جداول ورسوم؟",
+  options: {
+    a: "الزينة فقط",
+    b: "تسهيل الفهم والتفسير",
+    c: "زيادة عدد الصفحات",
+    d: "تعقيد التقرير"
+  },
+  answer: "b",
+  explanation: "التمثيل البصري يساعد على فهم النتائج وتفسيرها.",
+  difficulty: "medium",
+  points: 20
+},
+{
+  question: "إذا أظهرت نتائج الاستبيان عدم رضا المتقاضين عن إجراء معين، ماذا يجب على الباحث القانوني؟",
+  options: {
+    a: "تغيير النتائج",
+    b: "تجاهلها",
+    c: "تفسيرها وربطها بالسياق القانوني",
+    d: "إصدار حكم مباشر"
+  },
+  answer: "c",
+  explanation: "SPSS يقدم أرقامًا، والتفسير القانوني مسؤولية الباحث.",
+  difficulty: "medium",
+  points: 20
+},
+{
+  question: "لماذا لا يجوز استخدام SPSS دون فهم تصميم الاستبيان؟",
+  options: {
+    a: "لأن SPSS صعب",
+    b: "لأن التحليل يعكس طبيعة الأسئلة",
+    c: "لأن النتائج دائمًا خاطئة",
+    d: "لأن القانون لا يحتاج أرقامًا"
+  },
+  answer: "b",
+  explanation: "التحليل الإحصائي يعتمد مباشرة على نوعية الأسئلة.",
+  difficulty: "medium",
+  points: 20
+},
+{
+  question: "أسئلة الرأي (موافق جدًا – موافق – غير موافق) تمثل أي نوع من المتغيرات؟",
+  options: {
+    a: "اسمية",
+    b: "ترتيبية",
+    c: "قياسية",
+    d: "نصية"
+  },
+  answer: "b",
+  explanation: "لها ترتيب منطقي دون مسافات رقمية متساوية.",
+  difficulty: "medium",
+  points: 20
+},
+{
+  question: "ما الخطأ المنهجي في تفسير نتائج SPSS دون الرجوع للإطار القانوني؟",
+  options: {
+    a: "لا يوجد خطأ",
+    b: "تحويل الأرقام إلى قرارات غير مبررة",
+    c: "تسريع البحث",
+    d: "تبسيط التحليل"
+  },
+  answer: "b",
+  explanation: "الإحصاء يدعم التحليل القانوني ولا يستبدله.",
+  difficulty: "medium",
+  points: 20
+},
+{
+  question: "متى يكون المتوسط الحسابي غير مناسب لوصف نتائج استبيان؟",
+  options: {
+    a: "عند وجود قيم متطرفة",
+    b: "عند كثرة البيانات",
+    c: "عند قلة الأسئلة",
+    d: "دائمًا"
+  },
+  answer: "a",
+  explanation: "القيم المتطرفة قد تشوه المتوسط.",
+  difficulty: "medium",
+  points: 20
+},
+
+
+]
+,
+                fact: "هل تعلم أن SPSS كان في الأصل يسمى 'الحزمة الإحصائية للعلوم الاجتماعية' (Statistical Package for the Social Sciences)؟ وقد طور عام 1968 ويستخدم الآن في أكثر من 90% من البحوث الأكاديمية والاستشارات القانونية!"
+            },
+
+            6: {
+                title: "كهف Python & R 🐍",
+                color: "#1abc9c",
+                summary: `
+        <div class="level-summary">
+            <h3>Python و R كأدوات حديثة لخدمة البحث والتحليل القانوني</h3>
+
+            <p>
+                يهدف هذا المحور إلى تعريف طالب القانون بأدوات برمجية حديثة
+                تساعده على <strong>تحليل النصوص القانونية، تنظيم البيانات،
+                وأتمتة بعض المهام البحثية</strong>، دون الحاجة إلى خلفية تقنية متقدمة.
+            </p>
+
+            <p>
+                التركيز الأساسي في هذا المستوى هو على <strong>لغة Python</strong>،
+                باعتبارها أداة عملية ومرنة تُستخدم على نطاق واسع في تحليل النصوص
+                والملفات القانونية، بينما يتم التطرق إلى <strong>لغة R</strong>
+                بشكل تمهيدي ومكمل.
+            </p>
+
+            <hr>
+
+            <h4>🐍 أولًا: لماذا Python لطلبة القانون؟</h4>
+            <p>
+                Python ليست لغة مخصصة للمبرمجين فقط، بل هي أداة عملية
+                تُستخدم في مجالات متعددة، منها:
+            </p>
+            <ul>
+                <li>تحليل الأحكام والعقود والنصوص القانونية</li>
+                <li>معالجة عدد كبير من الملفات النصية بسرعة</li>
+                <li>أتمتة المهام المتكررة في البحث القانوني</li>
+                <li>إعداد تقارير بسيطة انطلاقًا من بيانات خام</li>
+            </ul>
+
+            <p>
+                يمكن اعتبار Python <strong>مساعدًا رقميًا للباحث القانوني</strong>:
+                يقرأ، يفرز، يعدّ، وينظم، بينما يبقى التفسير والتحليل القانوني
+                مسؤولية الباحث.
+            </p>
+
+            <hr>
+
+            <h4>🧱 ثانيًا: أساسيات البرمجة في Python</h4>
+            <p>
+                في هذا المستوى، يتم التركيز على المفاهيم الأساسية فقط، دون تعقيد:
+            </p>
+            <ul>
+                <li><strong>الحلقات (Loops):</strong> لمعالجة مجموعة ملفات أو بيانات</li>
+                <li><strong>الشروط (if / else):</strong> لاتخاذ قرارات منطقية (تصنيف، فرز)</li>
+                <li><strong>المتغيرات:</strong> لتخزين القيم والنصوص</li>
+            </ul>
+
+            <p>
+                هذه المفاهيم تُستخدم مثل المنطق القانوني القائم على:
+                "إذا تحقق الشرط، فنتيجة معينة".
+            </p>
+
+            <hr>
+
+            <h4>📂 ثالثًا: التعامل مع الملفات النصية</h4>
+            <p>
+                يتعلم الطالب كيفية:
+            </p>
+            <ul>
+                <li>قراءة ملفات نصية (أحكام، عقود، تقارير)</li>
+                <li>البحث عن كلمات أو عبارات داخل النص</li>
+                <li>فرز المعلومات واستخراج البيانات المهمة</li>
+                <li>معالجة النصوص العربية بشكل صحيح (UTF-8)</li>
+            </ul>
+
+            <p>
+                هذا الجانب مهم جدًا في تحليل الكمّ الكبير من الوثائق القانونية.
+            </p>
+
+            <hr>
+
+            <h4>📊 رابعًا: مكتبة pandas وإدارة البيانات</h4>
+            <p>
+                تُستخدم مكتبة <strong>pandas</strong> للتعامل مع الجداول والبيانات،
+                خاصة:
+            </p>
+            <ul>
+                <li>قراءة ملفات Excel و CSV</li>
+                <li>تنظيم بيانات القضايا أو الاستبيانات</li>
+                <li>فرز وتصفية المعلومات</li>
+                <li>إعداد تقارير بسيطة قابلة للتصدير</li>
+            </ul>
+
+            <p>
+                pandas تُعتبر حلقة وصل بين Python و Excel في العمل القانوني.
+            </p>
+
+            <hr>
+
+            <h4>📝 خامسًا: تحليل النصوص القانونية (NLP)</h4>
+            <p>
+                يتعرّف الطالب على فكرة <strong>معالجة اللغة الطبيعية</strong>
+                دون الدخول في تفاصيل تقنية معقدة، وذلك عبر:
+            </p>
+            <ul>
+                <li><strong>NLTK:</strong> تقسيم النصوص، عدّ الكلمات، التحليل البسيط</li>
+                <li><strong>spaCy:</strong> استخراج الأسماء، الأماكن، التواريخ</li>
+                <li><strong>gensim:</strong> استخراج المواضيع والأفكار العامة من نصوص طويلة</li>
+            </ul>
+
+            <p>
+                الهدف هو فهم كيف يمكن للحاسوب أن يساعد في قراءة النصوص القانونية
+                بشكل منهجي.
+            </p>
+
+            <hr>
+
+            <h4>📄 سادسًا: كتابة سكريبتات Python</h4>
+            <p>
+                السكريبت هو برنامج بسيط يُنفذ مهمة محددة، مثل:
+            </p>
+            <ul>
+                <li>تحليل مجموعة أحكام دفعة واحدة</li>
+                <li>فرز ملفات حسب كلمات مفتاحية</li>
+                <li>تحويل بيانات إلى تقارير (Excel أو PDF)</li>
+            </ul>
+
+            <p>
+                الهدف هو <strong>توفير الوقت وتقليل العمل اليدوي</strong>.
+            </p>
+
+            <hr>
+
+            <h4>📉 سابعًا: لمحة عن لغة R</h4>
+            <p>
+                يتم التطرق إلى لغة <strong>R</strong> بشكل تمهيدي فقط،
+                باعتبارها أداة قوية في:
+            </p>
+            <ul>
+                <li>التحليل الإحصائي</li>
+                <li>الرسوم البيانية</li>
+                <li>دعم نتائج البحوث الاجتماعية والقانونية</li>
+            </ul>
+
+            <p>
+                لا يُطلب من الطالب التعمق في R، بل فهم دورها العام
+                ومجال استخدامها.
+            </p>
+
+            <hr>
+
+            <p>
+                <strong>ملاحظة تربوية:</strong><br>
+                Python و R أدوات مساعدة للباحث القانوني،
+                وليستا بديلًا عن التحليل القانوني أو الاجتهاد الفكري.
+                القيمة الحقيقية تكمن في <strong>الدمج بين التقنية والفهم القانوني</strong>.
+            </p>
+
+            <p>ستجد في هذا المستوى 20 سؤالاً مقسمة إلى:</p>
+            <p>
+                <span class="difficulty-indicator easy">7 أسئلة سهلة</span>
+                <span class="difficulty-indicator medium">8 أسئلة متوسطة</span>
+                <span class="difficulty-indicator hard">5 أسئلة صعبة</span>
+            </p>
+        </div>
+                `,
+                questions: [    
+
+    // =========================
+    // 7 أسئلة سهلة (فهم عام + أساسيات)
+    // =========================
+    {
+        question: "لماذا تُعد لغة Python مناسبة لطلبة القانون في تحليل النصوص القانونية؟",
+        options: {
+            a: "لأنها لغة معقدة مخصصة للمهندسين فقط",
+            b: "لأنها تسمح بتحليل النصوص وأتمتة المهام القانونية بسهولة",
+            c: "لأنها تُستخدم فقط في تصميم الألعاب",
+            d: "لأنها بديل عن برامج معالجة النصوص"
+        },
+        answer: "b",
+        explanation: "Python لغة بسيطة وقوية تسمح بتحليل النصوص القانونية، واستخراج المعلومات، وأتمتة المهام المتكررة مثل معالجة الملفات والتقارير.",
+        difficulty: "easy",
+        points: 10
+    },
+    {
+        question: "ما دور المكتبة pandas في Python بالنسبة للطالب القانوني؟",
+        options: {
+            a: "إنشاء مواقع ويب",
+            b: "تحليل الصور",
+            c: "التعامل مع الجداول والملفات مثل Excel",
+            d: "تشغيل الألعاب"
+        },
+        answer: "c",
+        explanation: "مكتبة pandas تُستخدم لقراءة ومعالجة الجداول والبيانات مثل ملفات Excel وCSV، وهي مفيدة لإدارة التقارير القانونية.",
+        difficulty: "easy",
+        points: 10
+    },
+    {
+        question: "ما وظيفة الحلقات (Loops) في Python؟",
+        options: {
+            a: "تنفيذ أمر واحد فقط",
+            b: "تكرار تنفيذ مجموعة أوامر على عدة عناصر",
+            c: "حذف الملفات",
+            d: "حفظ البيانات فقط"
+        },
+        answer: "b",
+        explanation: "الحلقات تُستخدم لتكرار تنفيذ الأوامر، مثل المرور على قائمة قضايا أو ملفات نصية.",
+        difficulty: "easy",
+        points: 10
+    },
+    {
+        question: "ما فائدة الشروط (if / else) في برمجة Python؟",
+        options: {
+            a: "تزيين الكود",
+            b: "اتخاذ قرارات منطقية حسب المعطيات",
+            c: "قراءة الملفات فقط",
+            d: "حساب المتوسط"
+        },
+        answer: "b",
+        explanation: "الشروط تسمح للبرنامج باتخاذ قرارات، مثل تصنيف القضايا حسب مدة العقوبة.",
+        difficulty: "easy",
+        points: 10
+    },
+    {
+        question: "أي مكتبة تُستخدم في Python لمعالجة النصوص القانونية وتقسيمها إلى كلمات؟",
+        options: {
+            a: "pandas",
+            b: "NLTK",
+            c: "matplotlib",
+            d: "numpy"
+        },
+        answer: "b",
+        explanation: "NLTK مكتبة متخصصة في معالجة اللغة الطبيعية، مثل تقسيم النصوص القانونية وتحليل الكلمات.",
+        difficulty: "easy",
+        points: 10
+    },
+    {
+        question: "ما الغرض من استخدام الأمر open() في Python؟",
+        options: {
+            a: "فتح برنامج Excel",
+            b: "قراءة وكتابة الملفات النصية",
+            c: "تشغيل الإنترنت",
+            d: "تحليل الجداول"
+        },
+        answer: "b",
+        explanation: "الأمر open() يُستخدم لقراءة وكتابة الملفات النصية مثل الأحكام والعقود.",
+        difficulty: "easy",
+        points: 10
+    },
+    {
+        question: "لماذا يُنصح باستخدام encoding='utf-8' عند قراءة نصوص عربية؟",
+        options: {
+            a: "لتسريع البرنامج",
+            b: "لمنع أخطاء عرض الحروف العربية",
+            c: "لحذف المسافات",
+            d: "لتحليل الأرقام"
+        },
+        answer: "b",
+        explanation: "utf-8 يضمن قراءة النصوص العربية بشكل صحيح دون تشويه الحروف.",
+        difficulty: "easy",
+        points: 10
+    },
+
+    // =========================
+    // 8 أسئلة متوسطة (تطبيق وفهم وظيفي)
+    // =========================
+    {
+        question: "طالب قانون يريد عدّ عدد الكلمات في حكم قضائي. أي فكرة برمجية يستخدم؟",
+        options: {
+            a: "الرسم البياني",
+            b: "تقسيم النص إلى كلمات ثم حساب الطول",
+            c: "تحويل النص إلى PDF",
+            d: "حذف النص"
+        },
+        answer: "b",
+        explanation: "يتم تقسيم النص باستخدام split() ثم حساب عدد العناصر.",
+        difficulty: "medium",
+        points: 20
+    },
+    {
+        question: "ما فائدة استخدام pandas مع ملفات Excel في العمل القانوني؟",
+        options: {
+            a: "إنشاء صور",
+            b: "إدارة وفرز وتصفية تقارير القضايا",
+            c: "تشغيل الفيديو",
+            d: "تصميم شعارات"
+        },
+        answer: "b",
+        explanation: "pandas تساعد في قراءة ملفات Excel، تصفية القضايا، وإنشاء تقارير جديدة.",
+        difficulty: "medium",
+        points: 20
+    },
+    {
+        question: "متى نستخدم حلقة for في تحليل ملفات قانونية متعددة؟",
+        options: {
+            a: "عند تحليل ملف واحد فقط",
+            b: "عند المرور على مجموعة ملفات أو قضايا",
+            c: "عند كتابة تقرير نهائي",
+            d: "عند حفظ الملف"
+        },
+        answer: "b",
+        explanation: "حلقة for تُستخدم لمعالجة مجموعة ملفات أو نصوص دفعة واحدة.",
+        difficulty: "medium",
+        points: 20
+    },
+    {
+        question: "كيف تساعد الشروط في تصنيف القضايا تلقائيًا؟",
+        options: {
+            a: "بتغيير لون النص",
+            b: "بمقارنة القيم واتخاذ قرار (مثلاً: مدة طويلة/قصيرة)",
+            c: "بحذف القضايا",
+            d: "بعرض الرسوم"
+        },
+        answer: "b",
+        explanation: "الشروط تسمح بتصنيف القضايا بناءً على معايير منطقية.",
+        difficulty: "medium",
+        points: 20
+    },
+    {
+        question: "ما الفائدة القانونية من استخدام spaCy؟",
+        options: {
+            a: "تحليل الصور",
+            b: "استخراج أسماء الأشخاص والأماكن من النصوص القانونية",
+            c: "تحويل Excel إلى PDF",
+            d: "حساب المتوسط"
+        },
+        answer: "b",
+        explanation: "spaCy تُستخدم للتعرف على الكيانات مثل الأسماء والأماكن داخل النصوص القانونية.",
+        difficulty: "medium",
+        points: 20
+    },
+    {
+        question: "ما وظيفة gensim في تحليل النصوص القانونية؟",
+        options: {
+            a: "تصحيح الأخطاء الإملائية",
+            b: "استخراج المواضيع والأفكار العامة من النص",
+            c: "ترجمة النصوص",
+            d: "تنسيق الملفات"
+        },
+        answer: "b",
+        explanation: "gensim تُستخدم لاستخراج المواضيع الأساسية من مستندات طويلة.",
+        difficulty: "medium",
+        points: 20
+    },
+    {
+        question: "لماذا تُعد كتابة سكريبتات Python مفيدة في العمل القانوني؟",
+        options: {
+            a: "لزيادة حجم الملفات",
+            b: "لأتمتة المهام المتكررة وتوفير الوقت",
+            c: "لإنشاء ألعاب",
+            d: "للتواصل عبر الإنترنت"
+        },
+        answer: "b",
+        explanation: "السكريبتات تساعد في أتمتة المهام مثل معالجة التقارير وفرز البيانات.",
+        difficulty: "medium",
+        points: 20
+    },
+    {
+        question: "ما الفرق الأساسي بين Python و R حسب ما درسته؟",
+        options: {
+            a: "Python للنصوص وR للرسوم والتحليل الإحصائي",
+            b: "لا فرق",
+            c: "Python للصور فقط",
+            d: "R لإدارة الملفات"
+        },
+        answer: "a",
+        explanation: "Python ركزت على النصوص والملفات، وR على التحليل الإحصائي والرسوم.",
+        difficulty: "medium",
+        points: 20
+    },
+
+    
+                ],
+                fact: "هل تعلم أن لغة Python سميت على اسم مسرحية كوميدية بريطانية تسمى 'مونتي بايثون' (Monty Python) وليس على اسم الثعبان؟ وقد صممها المبرمج الهولندي جايدو فان روسم في عام 1991!"
+            }
+        };
+
+        // Main Game Logic
+        function playLevel(levelNum) {
+            if (levelNum > gameState.unlocked) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'مغلق! 🔒',
+                    text: 'يجب عليك إنهاء المراحل السابقة أولاً!',
+                    confirmButtonText: 'حسناً',
+                    confirmButtonColor: '#333',
+                    background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                    iconColor: '#e74c3c'
+                });
+                return;
+            }
+
+            const lvl = levels[levelNum];
+            gameState.currentLevel = levelNum;
+            gameState.currentQuestion = 0;
+            gameState.levelScore = 0;
+
+            // إنشاء زر البدء
+            const startButton = document.createElement('button');
+            startButton.className = 'start-test-btn';
+            startButton.innerHTML = '🚀 بدء الاختبار (15 سؤال)';
+            startButton.onclick = () => {
+                Swal.close();
+                setTimeout(() => askQuestion(), 500);
+            };
+
+            // عرض الدرس الكامل في نافذة كبيرة
+            Swal.fire({
+                title: `<span style="color:${lvl.color}">${lvl.title}</span>`,
+                html: lvl.summary,
+                showConfirmButton: false,
+                showCloseButton: true,
+                width: '95%',
+                heightAuto: true,
+                background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                backdrop: `rgba(0,0,0,0.7)`,
+                customClass: {
+                    container: 'lesson-container',
+                    popup: 'lesson-popup'
+                },
+                didOpen: (popup) => {
+                    // إضافة زر البدء في نهاية المحتوى
+                    popup.querySelector('.swal2-html-container').appendChild(startButton);
+                    
+                    // تفعيل الصوت عند التفاعل
+                    if (gameState.audioContext && gameState.audioContext.state === 'suspended') {
+                        gameState.audioContext.resume();
+                    }
+                }
+            });
+        }
+
+        function askQuestion() {
+            const lvl = levels[gameState.currentLevel];
+            const question = lvl.questions[gameState.currentQuestion];
+            const questionNum = gameState.currentQuestion + 1;
+            const totalQuestions = lvl.questions.length;
+            
+            // حساب نسبة التقدم
+            const progressPercent = ((questionNum - 1) / totalQuestions) * 100;
+
+            Swal.fire({
+                title: `<span style="color:${lvl.color}">${lvl.title}</span>`,
+                html: `
+                    <div class="question-counter">
+                        <span class="difficulty-indicator ${question.difficulty}">${question.difficulty === 'easy' ? 'سهل' : 'متوسط'}</span>
+                        سؤال ${questionNum}/${totalQuestions}
+                    </div>
+                    
+                    <div class="question-progress">
+                        <div class="question-progress-fill" style="width: ${progressPercent}%"></div>
+                    </div>
+                    
+                    <h3 style="color:#444; text-align:right; margin-top:20px; font-size:1.4rem;">${question.question}</h3>
+                    
+                    <button class="game-choice" onclick="checkAnswer('a')">أ) ${question.options.a}</button>
+                    <button class="game-choice" onclick="checkAnswer('b')">ب) ${question.options.b}</button>
+                    <button class="game-choice" onclick="checkAnswer('c')">ج) ${question.options.c}</button>
+                    ${question.options.d ? `<button class="game-choice" onclick="checkAnswer('d')">د) ${question.options.d}</button>` : ''}
+                    
+                    <div style="text-align:left; margin-top:15px; color:#666; font-size:0.9rem;">
+                        <i class="fas fa-star" style="color:${question.difficulty === 'easy' ? '#2ecc71' : '#f39c12'}"></i>
+                        ${question.points} نقطة
+                    </div>
+                `,
+                showConfirmButton: false,
+                showCloseButton: true,
+                width: window.innerWidth < 768 ? '95%' : 750,
+                background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                customClass: {
+                    closeButton: 'swal2-close'
+                }
+            });
+        }
+
+        function checkAnswer(choice) {
+            const lvl = levels[gameState.currentLevel];
+            const question = lvl.questions[gameState.currentQuestion];
+            const correct = question.answer;
+            
+            if (choice === correct) {
+                // الإجابة الصحيحة
+                gameState.levelScore += question.points;
+                
+                // تشغيل صوت النجاح
+                playSound('correct');
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'إجابة صحيحة! 🎉',
+                    html: `
+                        <div style="text-align:right;">
+                            <p>${question.explanation}</p>
+                            <p><strong>+${question.points} نقطة خبرة</strong></p>
+                            <div class="difficulty-indicator ${question.difficulty}" style="margin-top:10px;">
+                                ${question.difficulty === 'easy' ? 'سؤال سهل' : 'سؤال متوسط'}
+                            </div>
+                        </div>
+                    `,
+                    confirmButtonText: 'التالي',
+                    confirmButtonColor: lvl.color,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    showClass: { popup: 'animate__animated animate__tada' }
+                });
+                
+                // Effects
+                confetti({
+                    particleCount: Math.min(question.points, 100),
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+
+                addXP(question.points);
+
+            } else {
+                // الإجابة الخاطئة
+                // تشغيل صوت الخطأ
+                playSound('wrong');
+                
+                Swal.fire({
+                    icon: 'error',
+                    title: 'إجابة خاطئة 😔',
+                    html: `
+                        <div style="text-align:right;">
+                            <p>${question.explanation}</p>
+                            <p><strong>الإجابة الصحيحة هي: ${question.options[correct]}</strong></p>
+                        </div>
+                    `,
+                    confirmButtonText: 'التالي',
+                    confirmButtonColor: '#e74c3c',
+                    timer: 4000,
+                    timerProgressBar: true
+                });
+            }
+            
+            // الانتقال للسؤال التالي بعد تأخير
+            setTimeout(() => {
+                gameState.currentQuestion++;
+                
+                if (gameState.currentQuestion < lvl.questions.length) {
+                    askQuestion();
+                } else {
+                    finishLevel();
+                }
+            }, 1000);
+        }
+
+        function finishLevel() {
+            const lvl = levels[gameState.currentLevel];
+            const maxPossibleScore = lvl.questions.reduce((sum, q) => sum + q.points, 0);
+            const score = gameState.levelScore;
+            const percentage = (score / maxPossibleScore) * 100;
+
+            let stars = 0;
+
+            // ⭐⭐⭐ منطق النجوم الصحيح
+            if (score === maxPossibleScore) {
+                stars = 3;
+            } else if (score >= maxPossibleScore * 0.66) {
+                stars = 2;
+            } else if (score >= maxPossibleScore * 0.33) {
+                stars = 1;
+            } else {
+                stars = 0;
+            }
+
+            // حفظ أفضل نتيجة
+            gameState.levelStars[gameState.currentLevel - 1] = Math.max(
+                gameState.levelStars[gameState.currentLevel - 1],
+                stars
+            );
+
+            // HTML النجوم
+            let starHTML = '';
+            for (let i = 0; i < 3; i++) {
+                starHTML += i < stars
+                    ? '<i class="fas fa-star" style="color:gold; margin:0 5px; font-size:2rem;"></i>'
+                    : '<i class="far fa-star" style="color:#ccc; margin:0 5px; font-size:2rem;"></i>';
+            }
+
+            Swal.fire({
+                title: 'تهانينا! 🏆',
+                html: `
+                    <h3 style="color:${lvl.color}">${lvl.title}</h3>
+                    <p>لقد حصلت على <strong>${score} من ${maxPossibleScore}</strong> نقطة</p>
+                    <p>نسبة النجاح: <strong>${percentage.toFixed(1)}%</strong></p>
+                    <div style="margin:20px 0;">${starHTML}</div>
+                    <p>${stars >= 2 ? 'ممتاز! فتحت المستوى التالي' : 'جيد، حاول تحسين درجتك'}</p>
+                `,
+                confirmButtonText: 'متابعة',
+                confirmButtonColor: lvl.color
+            }).then(() => {
+                updateStars(gameState.currentLevel, stars);
+
+                if (stars >= 2 && gameState.currentLevel === gameState.unlocked) {
+                    gameState.unlocked++;
+                    unlockNextLevel(gameState.currentLevel);
+                }
+            });
+        }
+
+        function updateStars(levelNum, stars) {
+            const starsElement = document.getElementById(`star${levelNum}`);
+            starsElement.innerHTML = '';
+
+            for (let i = 0; i < 3; i++) {
+                const star = document.createElement('i');
+                star.className = i < stars ? 'fas fa-star' : 'far fa-star';
+                star.style.color = i < stars ? 'gold' : '#bdc3c7';
+                star.style.margin = '0 3px';
+                star.style.textShadow = i < stars ? '0 0 10px gold' : 'none';
+                starsElement.appendChild(star);
+            }
+
+            starsElement.classList.add('active');
+        }
+
+        function unlockNextLevel(completedLevel) {
+            const nextLvl = document.getElementById(`lvl${completedLevel + 1}`);
+            if (nextLvl) {
+                nextLvl.classList.remove('locked');
+                nextLvl.querySelector('.stars').innerHTML = '<i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>';
+                
+                // تشغيل صوت الفتح
+                playSound('unlock');
+                
+                // Sound effect for unlocking (visual feedback)
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: `تم فتح المستوى ${completedLevel + 1}!`,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    background: 'linear-gradient(145deg, #fff, #f8f9fa)'
+                });
+                
+                // تأثيرات بصري
+                confetti({
+                    particleCount: 100,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            } else {
+                // Finished All Levels
+                setTimeout(() => {
+                    Swal.fire({
+                        title: '🏆 إنجاز رائع يا بطل القانون الرقمي!',
+                        html: `
+                            <p>لقد أتممت جميع المستويات بنجاح!</p>
+                            <p>إجمالي نقاطك: <strong>${gameState.xp}</strong> نقطة</p>
+                            <p>شاراتك: <strong>${gameState.badges}</strong> شارة</p>
+                        `,
+                        confirmButtonText: 'إعادة اللعب',
+                        confirmButtonColor: '#2ecc71',
+                        background: 'linear-gradient(145deg, #fff, #f8f9fa)',
+                        backdrop: `rgba(0,0,0,0.7) url("https://media.giphy.com/media/26tknCqiJrBQG6DrC/giphy.gif") center center no-repeat`
+                    }).then(() => {
+                        // إعادة تشغيل اللعبة
+                        resetGame();
+                    });
+                }, 2000);
+            }
+        }
+
+        function addXP(amount) {
+            gameState.xp += amount;
+            const pct = Math.min((gameState.xp / 3000) * 100, 100);
+            document.querySelector('.xp-fill').style.width = `${pct}%`;
+            document.getElementById('xpText').innerText = `${gameState.xp}/3000`;
+            
+            // منح شارات عند وصول نقاط معينة
+            if (gameState.xp >= 500 && gameState.badges < 1) {
+                gameState.badges = 1;
+                document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:gold;"></i> 1 شارة';
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: 'مبروك! فزت بشارة "المبتدئ المتميز"',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            }
+            if (gameState.xp >= 1200 && gameState.badges < 2) {
+                gameState.badges = 2;
+                document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:gold;"></i> 2 شارات';
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: 'مبروك! فزت بشارة "المحلل المتقدم"',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            }
+            if (gameState.xp >= 2000 && gameState.badges < 3) {
+                gameState.badges = 3;
+                document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:gold;"></i> 3 شارات';
+                Swal.fire({
+                    toast: true,
+                    position: 'top',
+                    icon: 'success',
+                    title: 'مبروك! فزت بشارة "الخبير الرقمي"',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            }
+        }
+
+        function resetGame() {
+            gameState = {
+                unlocked: 1,
+                xp: 0,
+                currentLevel: 1,
+                currentQuestion: 0,
+                levelScore: 0,
+                badges: 0,
+                levelStars: [0, 0, 0, 0, 0, 0],
+                soundEnabled: true,
+                volume: 0.5,
+                audioContext: gameState.audioContext // الحفاظ على السياق الصوتي
+            };
+            
+            // إعادة تعيين الواجهة
+            document.querySelectorAll('.level-card').forEach((card, index) => {
+                if (index > 0) {
+                    card.classList.add('locked');
+                    card.querySelector('.stars').innerHTML = '<i class="fa-solid fa-lock"></i> مغلق';
+                }
+            });
+            
+            document.getElementById('star1').innerHTML = '<i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>';
+            document.querySelector('.xp-fill').style.width = '0%';
+            document.getElementById('xpText').innerText = '0/3000';
+            document.getElementById('badges').innerHTML = '<i class="fas fa-trophy" style="color:var(--gold);"></i> 0 شارات';
+            
+            // إعادة تعيين الصوت
+            document.getElementById('soundToggle').innerHTML = '<i class="fas fa-volume-up"></i>';
+            document.getElementById('volumeSlider').value = 0.5;
+            
+            Swal.fire({
+                title: 'إعادة التشغيل!',
+                text: 'تم إعادة تعيين اللعبة، ابدأ رحلتك من جديد!',
+                icon: 'info',
+                confirmButtonText: 'حسناً'
+            });
+        }
+
+        // تهيئة اللعبة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            createFallingComputers();
+            initAudioContext();
+            initSounds();
+            
+            // إعداد زر التحكم بالصوت
+            const soundToggle = document.getElementById('soundToggle');
+            const volumeControl = document.getElementById('volumeControl');
+            const volumeSlider = document.getElementById('volumeSlider');
+            
+            soundToggle.addEventListener('click', function() {
+                gameState.soundEnabled = !gameState.soundEnabled;
+                if (gameState.soundEnabled) {
+                    this.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    volumeControl.style.display = 'block';
+                    // محاولة تفعيل السياق الصوتي
+                    if (gameState.audioContext && gameState.audioContext.state === 'suspended') {
+                        gameState.audioContext.resume();
+                    }
+                } else {
+                    this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                    volumeControl.style.display = 'none';
+                }
+            });
+            
+            volumeSlider.addEventListener('input', function() {
+                gameState.volume = parseFloat(this.value);
+                if (correctSound && correctSound.volume !== undefined) correctSound.volume = gameState.volume;
+                if (wrongSound && wrongSound.volume !== undefined) wrongSound.volume = gameState.volume;
+                if (unlockSound && unlockSound.volume !== undefined) unlockSound.volume = gameState.volume;
+            });
+            
+            // تفعيل الصوت عند أول تفاعل مع المستخدم
+            document.addEventListener('click', function initAudioOnInteraction() {
+                if (gameState.audioContext && gameState.audioContext.state === 'suspended') {
+                    gameState.audioContext.resume();
+                }
+                document.removeEventListener('click', initAudioOnInteraction);
+            }, { once: true });
+        });
+
+    </script>
+</body>
+</html>
